@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "dejavu sans",
+        "createdAt": "2026-12-02T12:15:49.456Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "consolas",
+        "createdAt": "2026-12-02T12:15:49.703Z"
+      }
+    ]
+  }
+}
