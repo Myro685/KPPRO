@@ -1,55 +1,84 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDateTime, formatMoneyCompact, formatMoneyWhole, formatMonth, formatMonthShort } from "@/app/_lib/format";
+import { ArrowRight, TrendMark } from "./icons";
 
-type Tone = "neutral" | "primary" | "good" | "warn" | "bad";
-
-/** Barevný proužek vlevo nese stav, zbytek karty zůstává neutrální. */
-const stripe: Record<Tone, string> = {
-  neutral: "border-l-stone-300",
-  primary: "border-l-primary",
-  good: "border-l-good",
-  warn: "border-l-warn",
-  bad: "border-l-bad",
-};
-const ink: Record<Tone, string> = {
-  neutral: "text-stone-600",
-  primary: "text-primary-ink",
-  good: "text-good-ink",
-  warn: "text-warn-ink",
-  bad: "text-bad-ink",
-};
-
-/** Ukazatel (KPI): hodnota + kontext + srovnání s cílem nebo minulým obdobím. */
-export function Kpi({
-  label,
-  value,
+/**
+ * Orientační cedule: jedna žlutá plocha na stránce, která říká, co udělat jako další.
+ * Číslo vpravo má měřítko čísla brány – je to to, co člověk hledá očima.
+ */
+export function SignBand({
   href,
+  pictogram,
+  lead,
+  title,
   detail,
-  comparison,
-  tone = "neutral",
-  comparisonTone = "neutral",
-  hero,
+  number,
 }: {
-  label: string;
-  value: string;
   href: string;
-  detail?: string;
-  comparison?: string;
-  tone?: Tone;
-  comparisonTone?: Tone;
-  hero?: boolean;
+  pictogram: ReactNode;
+  lead: string;
+  title: string;
+  detail: ReactNode;
+  number: string;
 }) {
   return (
     <Link
       href={href}
-      className={`block h-full rounded-lg border border-l-4 border-stone-200 bg-white p-4 shadow-sm transition hover:shadow-md ${stripe[tone]}`}
+      className="group grid items-center gap-x-6 gap-y-4 rounded-t-xs bg-sign p-5 text-ink transition-colors [grid-template-areas:'p_n''t_t'] hover:bg-sign-hover sm:grid-cols-[auto_1fr_auto] sm:p-7 sm:[grid-template-areas:'p_t_n']"
     >
-      <div className="text-sm font-medium text-stone-600">{label}</div>
-      <div className={`mt-1 font-bold tracking-tight text-stone-900 ${hero ? "text-4xl" : "text-2xl"}`}>{value}</div>
-      {detail && <div className="mt-1 text-sm text-stone-600">{detail}</div>}
-      {comparison && <div className={`mt-2 text-xs font-medium ${ink[comparisonTone]}`}>{comparison}</div>}
+      <span className="[grid-area:p]">{pictogram}</span>
+      <span className="min-w-0 [grid-area:t]">
+        {/* Jako „Gates D1–D57“: sloveso a cíl na jednom řádku, sloveso lehčím řezem. */}
+        <span className="flap block text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+          <span className="font-normal">{lead}</span> {title}
+        </span>
+        <span className="mt-1 block text-base">{detail}</span>
+      </span>
+      <span className="flap text-right text-[4.5rem] leading-[0.85] font-bold tracking-[-0.04em] [grid-area:n] sm:text-[6rem]">{number}</span>
     </Link>
+  );
+}
+
+type StripTone = "neutral" | "good" | "bad" | "warn";
+const onDark: Record<StripTone, string> = {
+  neutral: "text-neutral-300",
+  good: "text-good-on-dark",
+  bad: "text-bad-on-dark",
+  warn: "text-warn-on-dark",
+};
+
+export interface StripItem {
+  href: string;
+  label: string;
+  value: string;
+  note: string;
+  tone?: StripTone;
+  trend?: "up" | "down";
+}
+
+/** Černý pás rozhodovacích bodů pod cedulí – kam jít potom. Tři body, šipka u hrany. */
+export function DecisionStrip({ items, attached = true }: { items: StripItem[]; attached?: boolean }) {
+  return (
+    <div className={`grid gap-px overflow-hidden bg-frame sm:grid-cols-3 ${attached ? "rounded-b-xs" : "rounded-xs"}`}>
+      {items.map((it) => (
+        <Link
+          key={it.label}
+          href={it.href}
+          className="group flex items-center justify-between gap-3 bg-ink py-4 pr-4 pl-5 text-white transition-colors hover:bg-frame"
+        >
+          <span className="min-w-0">
+            <span className="block text-sm text-neutral-300">{it.label}</span>
+            <span className="block text-2xl leading-tight font-bold tracking-[-0.01em]">{it.value}</span>
+            <span className={`mt-0.5 flex items-center gap-1.5 text-sm ${onDark[it.tone ?? "neutral"]}`}>
+              {it.trend && <TrendMark up={it.trend === "up"} />}
+              {it.note}
+            </span>
+          </span>
+          <ArrowRight className="size-6 shrink-0 text-white transition-transform group-hover:translate-x-1" />
+        </Link>
+      ))}
+    </div>
   );
 }
 
@@ -63,25 +92,32 @@ export function TrendBars({ data }: { data: { month: string; revenue: number }[]
   return (
     <figure>
       <div
-        className="flex h-48 items-end gap-2 border-b border-stone-200 sm:gap-4"
+        className="flex h-52 items-end gap-2 border-b-2 border-ink sm:gap-4"
         role="img"
         aria-label={data.map((d) => `${formatMonth(d.month)}: ${formatMoneyWhole(d.revenue)}`).join(", ")}
       >
         {data.map((d, i) => (
           <div key={d.month} className="flex h-full flex-1 flex-col justify-end">
-            <div className={`mb-1 text-center text-xs ${i === current ? "font-semibold text-primary-ink" : "text-stone-600"}`}>
-              {d.revenue > 0 ? formatMoneyCompact(d.revenue) : "–"}
+            <div className={`mb-1 text-center text-xs whitespace-nowrap sm:text-sm ${i === current ? "font-bold text-primary-ink" : "text-neutral-700"}`}>
+              {d.revenue > 0 ? (
+                <>
+                  {formatMoneyCompact(d.revenue)}
+                  <span className="hidden sm:inline"> Kč</span>
+                </>
+              ) : (
+                "–"
+              )}
             </div>
             <div
-              className={`rounded-t ${i === current ? "bg-primary" : "bg-stone-300"}`}
-              style={{ height: `${(d.revenue / max) * 80}%`, minHeight: d.revenue > 0 ? 2 : 0 }}
+              className={i === current ? "bg-primary" : "bg-neutral-400"}
+              style={{ height: `${(d.revenue / max) * 78}%`, minHeight: d.revenue > 0 ? 2 : 0 }}
             />
           </div>
         ))}
       </div>
-      <div className="mt-1 flex gap-2 sm:gap-4">
+      <div className="mt-1.5 flex gap-2 sm:gap-4">
         {data.map((d, i) => (
-          <div key={d.month} className={`flex-1 text-center text-xs ${i === current ? "font-semibold text-stone-900" : "text-stone-500"}`}>
+          <div key={d.month} className={`flex-1 text-center text-sm ${i === current ? "font-bold text-ink" : "text-neutral-700"}`}>
             {formatMonthShort(d.month)}
           </div>
         ))}
@@ -93,7 +129,7 @@ export function TrendBars({ data }: { data: { month: string; revenue: number }[]
 /** Patička s původem dat a časem, ke kterému čísla platí. */
 export function DataFooter({ generatedAt, children }: { generatedAt: Date; children?: ReactNode }) {
   return (
-    <p className="mt-6 text-xs text-stone-500">
+    <p className="mt-8 text-sm text-neutral-700">
       Data k {formatDateTime(generatedAt)} · zdroj: databáze skladu{children && <> · {children}</>}
     </p>
   );

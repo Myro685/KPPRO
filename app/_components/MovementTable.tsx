@@ -40,18 +40,18 @@ export function MovementTable({ movements, hideProduct }: { movements: MovementR
             {!hideProduct && (
               <td>
                 <Link href={`/produkty/${m.productId}`} className="hover:underline">{m.productName}</Link>
-                <div className="font-mono text-xs text-stone-500">{m.productCode}</div>
+                <div className="text-sm text-neutral-700">{m.productCode}</div>
               </td>
             )}
             <td>{m.warehouseName}</td>
             <td>{MOVEMENT_TYPE_LABELS[m.type]}</td>
-            <td className={`text-right font-semibold ${m.quantityChange < 0 ? "text-bad-ink" : "text-good-ink"}`}>
+            <td className={`text-right font-bold ${m.quantityChange < 0 ? "text-bad-ink" : "text-good-ink"}`}>
               {formatChange(m.quantityChange)}
             </td>
             <td className="text-right">{m.balanceAfter}</td>
-            <td className="text-stone-600">
+            <td className="text-neutral-600">
               {m.orderId && (
-                <Link href={`/objednavky/${m.orderId}`} className="mr-1 text-primary-ink hover:underline">
+                <Link href={`/objednavky/${m.orderId}`} className="mr-1 font-bold text-ink underline decoration-1 hover:decoration-2">
                   Obj. #{m.orderId}
                 </Link>
               )}

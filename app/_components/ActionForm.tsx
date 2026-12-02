@@ -2,6 +2,7 @@
 
 import { createContext, startTransition, useActionState, useContext, type ReactNode } from "react";
 import type { ActionState } from "@/app/_lib/actionResult";
+import { buttonBase, buttonStyles, type ButtonVariant } from "./ui";
 
 type Action = (state: ActionState, formData: FormData) => Promise<ActionState>;
 
@@ -42,12 +43,12 @@ export function ActionForm({
         className={className ?? "space-y-4"}
       >
         {state.error && (
-          <p role="alert" className="rounded-md border border-bad/40 bg-bad/10 px-3 py-2 text-sm text-bad-ink">
+          <p role="alert" className="rounded-xs border border-bad/40 bg-bad/10 px-3 py-2 text-sm text-bad-ink">
             {state.error}
           </p>
         )}
         {state.success && (
-          <p role="status" className="rounded-md border border-good/40 bg-good/10 px-3 py-2 text-sm text-good-ink">
+          <p role="status" className="rounded-xs border border-good/40 bg-good/10 px-3 py-2 text-sm text-good-ink">
             {state.success}
           </p>
         )}
@@ -64,19 +65,10 @@ export function FieldError({ name }: { name: string }) {
   return <p className="mt-1 text-sm text-bad-ink">{errors.join(" ")}</p>;
 }
 
-export function SubmitButton({ children, variant = "primary" }: { children: ReactNode; variant?: "primary" | "danger" | "secondary" }) {
+export function SubmitButton({ children, variant = "primary" }: { children: ReactNode; variant?: ButtonVariant }) {
   const { pending } = useContext(FormStateContext);
-  const styles = {
-    primary: "bg-primary text-white hover:bg-primary-ink",
-    danger: "bg-bad text-white hover:bg-bad-ink",
-    secondary: "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
-  }[variant];
   return (
-    <button
-      type="submit"
-      disabled={pending}
-      className={`rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60 ${styles}`}
-    >
+    <button type="submit" disabled={pending} className={`${buttonBase} ${buttonStyles[variant]}`}>
       {pending ? "Ukládám…" : children}
     </button>
   );

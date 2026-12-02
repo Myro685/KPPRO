@@ -28,20 +28,20 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
           </>
         }
       >
-        <span className="font-mono">{product.code}</span>
-        {!product.active && <span className="ml-2 font-semibold text-bad-ink">Neprodává se</span>}
+        <span className="font-bold">{product.code}</span>
+        {!product.active && <span className="ml-2 font-bold text-bad-ink">Neprodává se</span>}
       </PageHeader>
 
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <Card title="Údaje">
           <dl className="grid grid-cols-2 gap-y-2 text-sm">
-            <dt className="text-stone-500">Nákupní cena</dt>
+            <dt className="text-neutral-700">Nákupní cena</dt>
             <dd>{formatMoney(product.purchasePrice)}</dd>
-            <dt className="text-stone-500">Prodejní cena</dt>
+            <dt className="text-neutral-700">Prodejní cena</dt>
             <dd>{formatMoney(product.salePrice)}</dd>
-            <dt className="text-stone-500">Minimální zásoba</dt>
+            <dt className="text-neutral-700">Minimální zásoba</dt>
             <dd>{product.minStock} ks</dd>
-            <dt className="text-stone-500">Kategorie</dt>
+            <dt className="text-neutral-700">Kategorie</dt>
             <dd>
               {categories.length === 0
                 ? "–"
@@ -53,7 +53,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
                   ))}
             </dd>
           </dl>
-          {product.description && <p className="mt-3 text-sm text-stone-700">{product.description}</p>}
+          {product.description && <p className="mt-3 text-sm text-neutral-700">{product.description}</p>}
         </Card>
 
         <Card title="Zásoby po skladech" actions={<HealthBadge health={health} />}>
@@ -72,10 +72,10 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
                   <td>{s.warehouseName}</td>
                   <td className="text-right">{s.quantity}</td>
                   <td className="text-right">{s.reserved}</td>
-                  <td className="text-right font-semibold">{s.quantity - s.reserved}</td>
+                  <td className="text-right font-bold">{s.quantity - s.reserved}</td>
                 </tr>
               ))}
-              <tr className="font-semibold">
+              <tr className="font-bold">
                 <td>Celkem</td>
                 <td className="text-right">{stock.reduce((a, s) => a + s.quantity, 0)}</td>
                 <td className="text-right">{stock.reduce((a, s) => a + s.reserved, 0)}</td>
@@ -88,7 +88,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
 
       <Card
         title="Historie pohybů"
-        actions={<Link href={`/pohyby?produkt=${id}`} className="text-sm text-primary-ink hover:underline">Filtrovat v pohybech</Link>}
+        actions={<Link href={`/pohyby?produkt=${id}`} className="text-sm font-bold text-ink underline decoration-1 hover:decoration-2">Filtrovat v pohybech</Link>}
       >
         <MovementTable movements={movements} hideProduct />
       </Card>

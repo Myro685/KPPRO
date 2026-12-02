@@ -22,7 +22,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/produkt
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
-          <button className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm hover:bg-stone-50">Filtrovat</button>
+          <button className="rounded-xs border border-neutral-300 bg-white px-4 py-2 text-sm hover:bg-neutral-50">Filtrovat</button>
         </form>
         {products.length === 0 ? (
           <Empty>Žádný produkt neodpovídá filtru.</Empty>
@@ -41,16 +41,16 @@ export default async function ProductsPage({ searchParams }: PageProps<"/produkt
             </thead>
             <tbody>
               {products.map((p) => (
-                <tr key={p.id} className={p.active ? "" : "text-stone-400"}>
-                  <td className="font-mono text-xs">{p.code}</td>
+                <tr key={p.id} className={p.active ? "" : "text-neutral-500"}>
+                  <td className="text-sm font-bold whitespace-nowrap">{p.code}</td>
                   <td>
-                    <Link href={`/produkty/${p.id}`} className="font-medium hover:underline">{p.name}</Link>
+                    <Link href={`/produkty/${p.id}`} className="font-bold hover:underline">{p.name}</Link>
                     {!p.active && <span className="ml-2 text-xs">(neprodává se)</span>}
                   </td>
                   <td className="text-right">{formatMoney(p.salePrice)}</td>
                   <td className="text-right">{p.quantity}</td>
                   <td className="text-right">{p.reserved}</td>
-                  <td className="text-right font-semibold">{p.free}</td>
+                  <td className="text-right font-bold">{p.free}</td>
                   <td>{p.active && <HealthBadge health={p.health} />}</td>
                 </tr>
               ))}

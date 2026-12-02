@@ -44,7 +44,7 @@ export default async function MovementsPage({ searchParams }: PageProps<"/pohyby
               <option key={k} value={k}>{label}</option>
             ))}
           </select>
-          <button className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm hover:bg-stone-50">Filtrovat</button>
+          <button className="rounded-xs border border-neutral-300 bg-white px-4 py-2 text-sm hover:bg-neutral-50">Filtrovat</button>
         </form>
         <MovementTable movements={movements} />
       </Card>

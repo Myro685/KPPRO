@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { inputClass } from "@/app/_components/fields";
+import { Alert, Close, Plus } from "@/app/_components/icons";
+import { buttonBase, buttonStyles } from "@/app/_components/ui";
 import { formatMoney } from "@/app/_lib/format";
 
 export interface ProductOption {
@@ -40,7 +42,7 @@ export function OrderLinesEditor({ products }: { products: ProductOption[] }) {
         const p = byId.get(line.productId);
         const over = p && Number(line.quantity) > p.free;
         return (
-          <div key={line.key} className="flex flex-wrap items-center gap-2 rounded-md border border-stone-200 p-2">
+          <div key={line.key} className="flex flex-wrap items-center gap-2 rounded-xs border border-neutral-200 p-2">
             <select
               name="productId"
               aria-label="Produkt"
@@ -62,19 +64,20 @@ export function OrderLinesEditor({ products }: { products: ProductOption[] }) {
               aria-label="Množství"
               value={line.quantity}
               onChange={(e) => update(line.key, { quantity: e.target.value })}
-              className={`${inputClass} mt-0 w-24`}
+              className={`${inputClass} mt-0 w-24!`}
             />
-            <span className="w-28 text-right text-sm">{p ? formatMoney(p.salePrice * (Number(line.quantity) || 0)) : ""}</span>
+            <span className="w-28 text-right font-bold">{p ? formatMoney(p.salePrice * (Number(line.quantity) || 0)) : ""}</span>
             <button
               type="button"
               onClick={() => setLines((ls) => (ls.length > 1 ? ls.filter((l) => l.key !== line.key) : ls))}
-              className="rounded px-2 py-1 text-sm text-bad-ink hover:bg-bad/10"
+              className="inline-grid size-10 place-items-center rounded-xs text-bad-ink hover:bg-bad/10"
               aria-label="Odebrat řádek"
             >
-              ✕
+              <Close className="size-5" />
             </button>
             {over && (
-              <p className="w-full text-sm text-warn-ink">
+              <p className="flex w-full items-center gap-1.5 text-sm font-bold text-warn-ink">
+                <Alert className="size-4" />
                 Pozor: volných je jen {p.free} ks, objednávka bude odmítnuta.
               </p>
             )}
@@ -85,11 +88,12 @@ export function OrderLinesEditor({ products }: { products: ProductOption[] }) {
         <button
           type="button"
           onClick={() => setLines((ls) => [...ls, { key: Math.max(...ls.map((l) => l.key)) + 1, productId: "", quantity: "1" }])}
-          className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm hover:bg-stone-50"
+          className={`${buttonBase} ${buttonStyles.secondary}`}
         >
-          + Přidat položku
+          <Plus className="size-4" />
+          Přidat položku
         </button>
-        <span className="text-sm">
+        <span className="text-lg">
           Celkem: <b>{formatMoney(total)}</b>
         </span>
       </div>

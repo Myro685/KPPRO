@@ -1,16 +1,54 @@
 @import "tailwindcss";
 
 /*
- * Barevný jazyk aplikace (paleta bezpečná pro barvoslepé, kontrast textu min. 4.5:1).
- * Barva nese VÝZNAM, ne dekoraci – všechno ostatní je šedé:
- *   primary  modrá      primární data a akce
- *   good     tyrkysová  v pořádku, nad cílem
- *   warn     oranžová   pozor, blíží se hranici
- *   bad      červená    problém, vyžaduje akci
- * Varianta *-ink je tmavší odstín pro text na světlém pozadí.
+ * Vizuální jazyk: orientační systém (letištní značení) přenesený na sklad.
+ *   sign   žlutá       JEN orientace: cedule „co dál“, aktivní navigace, fokus. Nikdy stav.
+ *   ink    černá       cedulové panely, piktogramy, primární tlačítka
+ *   ground šedá        podklad, na kterém leží bílé informační plochy
+ * Stavy (paleta bezpečná pro barvoslepé, vždy s ikonou nebo textem, nikdy jen barvou):
+ *   primary modrá = data a „k vyřízení“, good tyrkysová, warn oranžová, bad červená.
+ * Varianta *-ink je tmavší odstín pro text na světlém pozadí (kontrast min. 4.5:1).
  */
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/hind-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/hind-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/hind-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/hind-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Hind", "Segoe UI", system-ui, sans-serif;
+  --color-sign: #ffcc00;
+  --color-sign-hover: #f5c400;
+  --color-ink: #0b0b0b;
+  --color-frame: #1a1a1a;
+  --color-ground: #e6e6e6;
   --color-primary: #0077bb;
   --color-primary-ink: #005a8c;
   --color-good: #009988;
@@ -19,9 +57,60 @@
   --color-warn-ink: #9a4510;
   --color-bad: #cc3311;
   --color-bad-ink: #a3290d;
+  /* Stavové odstíny čitelné na černém panelu (pás rozhodnutí, odletová tabule). */
+  --color-good-on-dark: #5fd4c4;
+  --color-warn-on-dark: #ffa66b;
+  --color-bad-on-dark: #ff8a70;
+}
+
+html {
+  scrollbar-color: #8a8a8a var(--color-ground);
+  accent-color: var(--color-ink);
 }
 
 body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  caret-color: var(--color-ink);
+  line-height: 1.45;
+}
+
+::selection {
+  background: var(--color-sign);
+  color: var(--color-ink);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Fokus jako orientační značka: žlutý obrys s černou linkou, viditelný na bílé i na černé. */
+:focus-visible {
+  outline: 3px solid var(--color-sign);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--color-ink);
+}
+
+/* Výměna textu cedule jako split-flap: jednou při načtení, odshora dolů. */
+@keyframes flap {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-0.15em);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+.flap {
+  animation: flap 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.flap-2 {
+  animation-delay: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flap {
+    animation: none;
+  }
 }

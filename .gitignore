@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Impeccable – pracovní soubory (do gitu patří jen PRODUCT.md, DESIGN.md, .impeccable/design.json a surfaces/)
+.impeccable/hook.cache.json
+.impeccable/reference/
+.impeccable/shots/
+# Hooky jiného AI nástroje, které si nainstaloval impeccable globálně
+.gemini/

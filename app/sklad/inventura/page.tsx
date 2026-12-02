@@ -12,7 +12,7 @@ export default async function InventoryPage({ searchParams }: PageProps<"/sklad/
         Zadejte, kolik kusů na skladě skutečně je. Rozdíl proti evidenci se zapíše jako pohyb „Inventura“,
         takže je vždy vidět, kolik čeho chybělo nebo přebývalo.
       </PageHeader>
-      <Card>
+      <Card width="form">
         <InventoryForm {...options} productId={productId} />
       </Card>
     </>

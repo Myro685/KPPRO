@@ -13,7 +13,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/objednavk
     <Link
       key={label}
       href={s ? `/objednavky?stav=${s}` : "/objednavky"}
-      className={`rounded-full px-3 py-1 text-sm ${status === s ? "bg-stone-800 text-white" : "bg-white text-stone-700 ring-1 ring-stone-300 hover:bg-stone-50"}`}
+      className={`rounded-xs px-3.5 py-1.5 text-[0.95rem] ${status === s ? "bg-sign font-bold text-ink" : "bg-white text-ink ring-1 ring-black/15 hover:bg-neutral-100"}`}
     >
       {label}
     </Link>
@@ -44,7 +44,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/objednavk
             <tbody>
               {orders.map((o) => (
                 <tr key={o.id}>
-                  <td><Link href={`/objednavky/${o.id}`} className="font-medium hover:underline">#{o.id}</Link></td>
+                  <td><Link href={`/objednavky/${o.id}`} className="font-bold hover:underline">#{o.id}</Link></td>
                   <td className="whitespace-nowrap">{formatDateTime(o.createdAt)}</td>
                   <td><Link href={`/zakaznici/${o.customerId}`} className="hover:underline">{o.customerName}</Link></td>
                   <td className="text-right">{o.itemCount}</td>

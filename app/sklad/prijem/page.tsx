@@ -9,7 +9,7 @@ export default async function ReceiptPage({ searchParams }: PageProps<"/sklad/pr
   return (
     <>
       <PageHeader title="Příjem zboží">Naskladnění dodávky. Zapíše se jako pohyb „Příjem“.</PageHeader>
-      <Card>
+      <Card width="form">
         <ReceiptForm {...options} productId={productId} />
       </Card>
     </>

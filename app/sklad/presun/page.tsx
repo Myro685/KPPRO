@@ -11,7 +11,7 @@ export default async function TransferPage({ searchParams }: PageProps<"/sklad/p
       <PageHeader title="Přesun mezi sklady">
         Např. sezónní zboží z garáže do Hradce. Přesunout jde jen volné (nerezervované) zboží.
       </PageHeader>
-      <Card>
+      <Card width="form">
         <TransferForm {...options} productId={productId} />
       </Card>
     </>

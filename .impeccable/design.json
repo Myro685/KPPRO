@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T13:30:00+01:00",
+  "title": "Design System: Dřevěnka · sklad",
+  "extensions": {
+    "colorMeta": {
+      "sign": { "role": "primary", "displayName": "Cedulová žlutá", "canonical": "#ffcc00", "tonalRamp": ["#3d3000", "#665000", "#997800", "#cca300", "#f5c400", "#ffcc00", "#ffe066", "#fff5cc"] },
+      "sign-hover": { "role": "primary", "displayName": "Cedulová žlutá (hover)", "canonical": "#f5c400", "tonalRamp": ["#3d3000", "#665000", "#997800", "#cca300", "#f5c400", "#ffcc00", "#ffe066", "#fff5cc"] },
+      "ink": { "role": "neutral", "displayName": "Cedulová čerň", "canonical": "#0b0b0b", "tonalRamp": ["#0b0b0b", "#1a1a1a", "#404040", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#f5f5f5"] },
+      "frame": { "role": "neutral", "displayName": "Rám", "canonical": "#1a1a1a", "tonalRamp": ["#0b0b0b", "#1a1a1a", "#404040", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#f5f5f5"] },
+      "ground": { "role": "neutral", "displayName": "Podklad", "canonical": "#e6e6e6", "tonalRamp": ["#262626", "#404040", "#5c5c5c", "#8a8a8a", "#b3b3b3", "#d4d4d4", "#e6e6e6", "#f5f5f5"] },
+      "surface": { "role": "neutral", "displayName": "Informační bílá", "canonical": "#ffffff", "tonalRamp": ["#404040", "#737373", "#a3a3a3", "#d4d4d4", "#e5e5e5", "#f5f5f5", "#fafafa", "#ffffff"] },
+      "primary": { "role": "secondary", "displayName": "Datová modrá", "canonical": "#0077bb", "tonalRamp": ["#00253b", "#003d61", "#005a8c", "#0077bb", "#3393cc", "#66addd", "#a6d0ec", "#e0f0fa"] },
+      "primary-ink": { "role": "secondary", "displayName": "Datová modrá (text)", "canonical": "#005a8c", "tonalRamp": ["#00253b", "#003d61", "#005a8c", "#0077bb", "#3393cc", "#66addd", "#a6d0ec", "#e0f0fa"] },
+      "good": { "role": "tertiary", "displayName": "Tyrkysová – v pořádku", "canonical": "#009988", "tonalRamp": ["#00302b", "#004d45", "#00665b", "#009988", "#33b3a5", "#5fd4c4", "#a3e6dd", "#e0f7f4"] },
+      "good-ink": { "role": "tertiary", "displayName": "Tyrkysová (text)", "canonical": "#00665b", "tonalRamp": ["#00302b", "#004d45", "#00665b", "#009988", "#33b3a5", "#5fd4c4", "#a3e6dd", "#e0f7f4"] },
+      "good-on-dark": { "role": "tertiary", "displayName": "Tyrkysová na černé", "canonical": "#5fd4c4", "tonalRamp": ["#00302b", "#004d45", "#00665b", "#009988", "#33b3a5", "#5fd4c4", "#a3e6dd", "#e0f7f4"] },
+      "warn": { "role": "tertiary", "displayName": "Oranžová – pozor", "canonical": "#ee7733", "tonalRamp": ["#3d1c06", "#66300c", "#9a4510", "#cc5c1f", "#ee7733", "#ffa66b", "#ffcfae", "#fff0e6"] },
+      "warn-ink": { "role": "tertiary", "displayName": "Oranžová (text)", "canonical": "#9a4510", "tonalRamp": ["#3d1c06", "#66300c", "#9a4510", "#cc5c1f", "#ee7733", "#ffa66b", "#ffcfae", "#fff0e6"] },
+      "warn-on-dark": { "role": "tertiary", "displayName": "Oranžová na černé", "canonical": "#ffa66b", "tonalRamp": ["#3d1c06", "#66300c", "#9a4510", "#cc5c1f", "#ee7733", "#ffa66b", "#ffcfae", "#fff0e6"] },
+      "bad": { "role": "tertiary", "displayName": "Červená – problém", "canonical": "#cc3311", "tonalRamp": ["#3d0f05", "#661a09", "#a3290d", "#cc3311", "#e65c3d", "#ff8a70", "#ffc2b3", "#ffebe6"] },
+      "bad-ink": { "role": "tertiary", "displayName": "Červená (text)", "canonical": "#a3290d", "tonalRamp": ["#3d0f05", "#661a09", "#a3290d", "#cc3311", "#e65c3d", "#ff8a70", "#ffc2b3", "#ffebe6"] },
+      "bad-on-dark": { "role": "tertiary", "displayName": "Červená na černé", "canonical": "#ff8a70", "tonalRamp": ["#3d0f05", "#661a09", "#a3290d", "#cc3311", "#e65c3d", "#ff8a70", "#ffc2b3", "#ffebe6"] }
+    },
+    "typographyMeta": {
+      "gate-number": { "displayName": "Číslo brány", "purpose": "Číslo objednávky na žluté ceduli; 4.5rem mobil, 6rem desktop. Jediný monumentální prvek obrazovky." },
+      "display": { "displayName": "Text cedule", "purpose": "Sloveso (400) + cíl (700) na ceduli; 1.75rem mobil, 2.5rem desktop." },
+      "headline": { "displayName": "Nadpis stránky", "purpose": "H1 v záhlaví stránky, text-balance." },
+      "value": { "displayName": "Hodnota", "purpose": "Hodnota v pásu rozhodovacích bodů." },
+      "title": { "displayName": "Nadpis plochy", "purpose": "Nadpis karty nebo panelu, formulovaný jako zjištění." },
+      "body": { "displayName": "Text", "purpose": "Text, tabulky, tlačítka (tlačítka tučně). Tabulkové číslice na celém těle." },
+      "small": { "displayName": "Drobný text", "purpose": "Popisky polí (tučně), podtitulky, poznámky, patička s původem dat." },
+      "label": { "displayName": "Štítek", "purpose": "Záhlaví tabulek a stavové štítky." }
+    },
+    "shadows": [
+      { "name": "focus-line", "value": "0 0 0 1px #0b0b0b", "purpose": "Jediný stín v systému: černá linka pod žlutým obrysem fokusu (outline 3px solid #ffcc00, offset 1px)." }
+    ],
+    "motion": [
+      { "name": "flap", "value": "520ms cubic-bezier(0.16, 1, 0.3, 1) both; clip-path inset(0 0 100% 0) → inset(0); translateY(-0.15em) → none", "purpose": "Split-flap výměna textu cedule, jednou při načtení; druhý prvek se zpožděním 90ms. Vypnuto při prefers-reduced-motion." },
+      { "name": "color-transition", "value": "transition-colors (150ms ease)", "purpose": "Hover tlačítek, cedule, navigace a bodů pásu." },
+      { "name": "arrow-nudge", "value": "translateX(4px) on group hover", "purpose": "Šipka v bodě pásu rozhodovacích bodů ukazuje směr." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hlavní akce stránky: černý panel se žlutou šipkou.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Nová objednávka<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 2px; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 150ms ease; } .ds-btn svg { width: 16px; height: 16px; } .ds-btn-primary { background: #0b0b0b; color: #fff; border: 0; } .ds-btn-primary svg { color: #ffcc00; } .ds-btn-primary:hover { background: #1a1a1a; } .ds-btn:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Vedlejší akce: bílá plocha v 1.5px černém rámu s chevronem.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Příjem zboží<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 2px; border: 1.5px solid #0b0b0b; background: #fff; color: #0b0b0b; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: background-color 150ms ease; } .ds-btn2 svg { width: 16px; height: 16px; } .ds-btn2:hover { background: #f5f5f5; } .ds-btn2:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; }"
+    },
+    {
+      "name": "Danger Quiet Button",
+      "kind": "button",
+      "refersTo": "button-danger-quiet",
+      "description": "Ničivá akce mimo ceduli; nesoupeří s hlavním směrem.",
+      "html": "<button class=\"ds-btn-dq\" type=\"button\">Zrušit objednávku</button>",
+      "css": ".ds-btn-dq { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 2px; border: 1.5px solid #a3290d; background: #fff; color: #a3290d; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-dq:hover { background: rgba(204, 51, 17, 0.1); } .ds-btn-dq:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; }"
+    },
+    {
+      "name": "Sign Band",
+      "kind": "custom",
+      "refersTo": "sign-band",
+      "description": "Jedna žlutá cedule na obrazovku: piktogram, sloveso + cíl, číslo v měřítku čísla brány.",
+      "html": "<a class=\"ds-sign\" href=\"#\"><span class=\"ds-sign-pict\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></span><span class=\"ds-sign-text\"><span class=\"ds-sign-title\"><span style=\"font-weight:400\">Zabalit</span> Eliška Horáková</span><span class=\"ds-sign-detail\"><b>Zaplacená</b> · 1 položka, 1 701 Kč · čeká od dneška</span></span><span class=\"ds-sign-num\">#16</span></a>",
+      "css": ".ds-sign { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px 24px; padding: 28px; background: #ffcc00; color: #0b0b0b; border-radius: 2px 2px 0 0; text-decoration: none; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; transition: background-color 150ms ease; } .ds-sign:hover { background: #f5c400; } .ds-sign:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; } .ds-sign-pict { display: inline-grid; place-items: center; width: 80px; height: 80px; background: #0b0b0b; color: #fff; border-radius: 2px; } .ds-sign-pict svg { width: 44px; height: 44px; } .ds-sign-title { display: block; font-size: 2.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; animation: ds-flap 520ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-sign-detail { display: block; margin-top: 4px; font-size: 1rem; } .ds-sign-num { font-size: 6rem; line-height: 0.85; font-weight: 700; letter-spacing: -0.04em; text-align: right; animation: ds-flap 520ms cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-flap { from { clip-path: inset(0 0 100% 0); transform: translateY(-0.15em); } to { clip-path: inset(0); transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-sign-title, .ds-sign-num { animation: none; } }"
+    },
+    {
+      "name": "Decision Strip",
+      "kind": "custom",
+      "refersTo": "decision-strip-item",
+      "description": "Černý pás tří rozhodovacích bodů pod cedulí, každý se srovnáním nebo cílem a šipkou u hrany.",
+      "html": "<div class=\"ds-strip\"><a href=\"#\"><span><span class=\"ds-strip-l\">Potom na řadě</span><span class=\"ds-strip-v\">#17 Kubíček</span><span class=\"ds-strip-n\">3 objednávky čekají celkem</span></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span><span class=\"ds-strip-l\">Pod minimem</span><span class=\"ds-strip-v\">4 produkty</span><span class=\"ds-strip-n\" style=\"color:#ffa66b\">nic nevyprodáno · cíl 0</span></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span><span class=\"ds-strip-l\">Obrat prosinec</span><span class=\"ds-strip-v\">5 976 Kč</span><span class=\"ds-strip-n\" style=\"color:#5fd4c4\"><svg viewBox=\"0 0 12 12\" style=\"width:12px;height:12px\" aria-hidden=\"true\"><path d=\"M6 1.5l5 8.5H1z\" fill=\"currentColor\"/></svg> +45 % proti celému listopadu</span></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1a1a1a; border-radius: 0 0 2px 2px; overflow: hidden; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-strip a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 16px 20px; background: #0b0b0b; color: #fff; text-decoration: none; transition: background-color 150ms ease; } .ds-strip a:hover { background: #1a1a1a; } .ds-strip a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; } .ds-strip a > svg { width: 24px; height: 24px; flex-shrink: 0; transition: transform 150ms ease; } .ds-strip a:hover > svg { transform: translateX(4px); } .ds-strip-l { display: block; font-size: 0.875rem; color: #d4d4d4; } .ds-strip-v { display: block; font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; } .ds-strip-n { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 0.875rem; color: #d4d4d4; }"
+    },
+    {
+      "name": "Departure Board Queue",
+      "kind": "custom",
+      "refersTo": "departure-board",
+      "description": "Fronta k expedici jako odletová tabule: čísla objednávek žlutě jako čísla letů.",
+      "html": "<section class=\"ds-board\"><h2>Fronta k expedici</h2><ol><li><a href=\"#\" class=\"is-next\"><span class=\"ds-board-id\">#16</span><span><b>Eliška Horáková</b><small>čeká od dneška · 1 701 Kč</small></span><span class=\"ds-board-st\">připravit<small>Zaplacená</small></span></a></li><li><a href=\"#\"><span class=\"ds-board-id\">#17</span><span><b>František Kubíček</b><small class=\"late\">čeká 3 dny · 1 639 Kč</small></span><span class=\"ds-board-st\">čeká na platbu<small>Nová</small></span></a></li></ol></section>",
+      "css": ".ds-board { padding: 20px; background: #0b0b0b; color: #fff; border-radius: 2px; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-board h2 { margin: 0 0 12px; font-size: 1.25rem; line-height: 1.375; font-weight: 700; } .ds-board ol { list-style: none; margin: 0 -8px; padding: 0; border-top: 1px solid #1a1a1a; } .ds-board li { border-bottom: 1px solid #1a1a1a; } .ds-board a { display: grid; grid-template-columns: 3.25rem 1fr auto; align-items: center; gap: 12px; padding: 10px 8px; color: #fff; text-decoration: none; } .ds-board a:hover, .ds-board a.is-next { background: #1a1a1a; } .ds-board a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; } .ds-board-id { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: #ffcc00; } .ds-board b { display: block; } .ds-board small { display: block; font-size: 0.875rem; color: #d4d4d4; } .ds-board small.late { color: #ffa66b; font-weight: 700; } .ds-board-st { text-align: right; font-size: 0.875rem; font-weight: 700; white-space: nowrap; } .ds-board-st small { font-size: 0.75rem; font-weight: 400; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Bílá informační plocha v 1.5px černém rámu; nadpis jako zjištění, odkaz „dál“ vpravo.",
+      "html": "<section class=\"ds-card\"><div class=\"ds-card-head\"><h2>Doobjednat: 4 produkty</h2><a href=\"#\">Zásoby po skladech ›</a></div><p>Volné množství je na skladě minus rezervace.</p></section>",
+      "css": ".ds-card { padding: 20px; background: #fff; color: #0b0b0b; border: 1.5px solid #0b0b0b; border-radius: 2px; font-family: Hind, 'Segoe UI', system-ui, sans-serif; } .ds-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; } .ds-card h2 { margin: 0; font-size: 1.25rem; line-height: 1.375; font-weight: 700; } .ds-card-head a { font-size: 0.875rem; font-weight: 700; color: #0b0b0b; text-decoration: none; text-underline-offset: 4px; } .ds-card-head a:hover { text-decoration: underline; } .ds-card p { margin: -4px 0 0; font-size: 0.875rem; color: #404040; }"
+    },
+    {
+      "name": "Status and Health Badges",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Stav vždy slovem a u zásob a expedice i piktogramem; žlutá se nepoužívá.",
+      "html": "<span class=\"ds-badge ds-new\">Nová</span> <span class=\"ds-badge ds-paid\">Zaplacená</span> <span class=\"ds-badge ds-shipped\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12.5l5 5 10-11\"/></svg>Expedovaná</span> <span class=\"ds-badge ds-low\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 10v4.5M12 17.5v.01\"/></svg>Pod minimem</span> <span class=\"ds-badge ds-out\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 10v4.5M12 17.5v.01\"/></svg>Vyprodáno</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 2px; font-family: Hind, 'Segoe UI', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; white-space: nowrap; } .ds-badge svg { width: 14px; height: 14px; } .ds-new { border: 1.5px solid #005a8c; color: #005a8c; } .ds-paid { background: #0b0b0b; color: #fff; } .ds-shipped { background: #00665b; color: #fff; } .ds-low { background: rgba(238, 119, 51, 0.2); color: #9a4510; } .ds-out { background: #cc3311; color: #fff; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bílé pole s 1.5px šedým rámem; fokus černý rám a ring.",
+      "html": "<label class=\"ds-field\"><span>Množství</span><input class=\"ds-input\" type=\"number\" value=\"1\"></label>",
+      "css": ".ds-field { display: block; font-family: Hind, 'Segoe UI', system-ui, sans-serif; } .ds-field span { display: block; font-size: 0.875rem; font-weight: 700; color: #0b0b0b; } .ds-input { display: block; width: 100%; margin-top: 4px; min-height: 40px; padding: 8px 12px; border: 1.5px solid #a3a3a3; border-radius: 2px; background: #fff; color: #0b0b0b; font: inherit; font-size: 0.95rem; } .ds-input:hover { border-color: #525252; } .ds-input:focus { outline: none; border-color: #0b0b0b; box-shadow: 0 0 0 2px #0b0b0b; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Černá cedulová lišta; žlutě svítí jen místo, kde právě jste.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Přehled</a><a href=\"#\">Objednávky</a><a href=\"#\">Zásoby</a><a href=\"#\">Obrat</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: stretch; min-height: 60px; background: #0b0b0b; font-family: Hind, 'Segoe UI', system-ui, sans-serif; } .ds-nav a { display: flex; align-items: center; padding: 0 12px; font-size: 0.95rem; font-weight: 700; color: #e5e5e5; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav a:hover { background: #1a1a1a; color: #fff; } .ds-nav a[aria-current=page] { background: #ffcc00; color: #0b0b0b; } .ds-nav a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 1px; box-shadow: 0 0 0 1px #0b0b0b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Odletová hala skladu",
+    "overview": "Sklad se čte jako letištní orientační systém. Každá pracovní obrazovka má nejvýš jednu žlutou ceduli, která říká, co udělat jako další, a číslo cíle (číslo objednávky) nese v měřítku čísla brány. Všechno ostatní je klidná, hustá, černobílá informace: šedá podkladová plocha, bílé informační plochy v černém rámu, černé cedulové panely s bílým písmem.\n\nHustota je pracovní, ne dekorativní: tabulky, fronty a čísla s tabulkovými číslicemi, věty malými písmeny, žádné stíny ani karty v kartách. Barva nese význam: žlutá orientaci, modrá data a „k vyřízení“, tyrkysová / oranžová / červená stav, vždy s piktogramem nebo textem. Systém vědomě odmítá šablonu „řada KPI karet + graf + tabulky v bílých kartách“.\n\nPohyb je jediný a krátký: text cedule se při načtení jednou „překlopí“ jako split-flap tabule; při `prefers-reduced-motion` se nehýbe nic.",
+    "keyCharacteristics": [
+      "Jedna žlutá cedule na obrazovku, s piktogramem v černém čtverci a monumentálním číslem.",
+      "Černé panely (navigace, pás rozhodovacích bodů, fronta k expedici) jako cedulové plochy.",
+      "Bílé informační plochy s rámem 1.5 px černé, rohy 2 px.",
+      "Humanistický sans Hind (self-host, 400 a 700), tučné tabulkové číslice.",
+      "Stavové barvy z palety bezpečné pro barvoslepé, nikdy jako jediný nosič informace."
+    ],
+    "rules": [
+      { "name": "The Yellow Is Wayfinding Rule", "body": "Žlutá znamená jen „tady jste“ nebo „tudy dál“. Nikdy neznačí stav, varování ani úspěch, a na obrazovce je nejvýš jedna žlutá cedule.", "section": "colors" },
+      { "name": "The Never Color Alone Rule", "body": "Každý stav nese i piktogram (fajfka, výstražný trojúhelník, plný trojúhelník trendu) nebo slovo. Barva informaci jen zesiluje.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "Všechny popisky, nadpisy a tlačítka jsou věty malými písmeny. Žádné verzálky, žádné prostrkávání.", "section": "typography" },
+      { "name": "The Bold Numbers Rule", "body": "Čísla, která se hledají očima (číslo objednávky, chybějící kusy, volné množství), jsou tučná a tabulková.", "section": "typography" },
+      { "name": "The No Shadow, No Nesting Rule", "body": "Plochy leží vedle sebe na podkladu, nikdy nad sebou. Žádné stíny, žádné karty v kartách.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** dát každé pracovní obrazovce nejvýš jednu žlutou ceduli s jedním dalším krokem a číslem cíle.",
+      "**Do** používat žlutou jen pro orientaci: cedule, aktivní navigace / filtr, čísla na odletové tabuli, šipka primárního tlačítka, fokus (3px žlutý obrys + 1px černá linka), výběr textu.",
+      "**Do** psát stavy vždy s piktogramem nebo slovem a pro text na světlém pozadí brát `*-ink` odstíny.",
+      "**Do** dávat číslům srovnání nebo cíl a nadpisům karet tvar zjištění.",
+      "**Do** držet rohy 2 px, rámy 1.5 px černé a plochy bez stínů.",
+      "**Do** vypnout animaci flap při `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** používat žlutou pro stav, varování nebo úspěch.",
+      "**Don't** skládat přehled jako řadu KPI karet nad grafem a tabulkami v bílých kartách.",
+      "**Don't** přidávat stíny, gradienty ani karty v kartách.",
+      "**Don't** používat ikonové fonty nebo cizí sady ikon; piktogramy kreslit na mřížce 24 px tahem 2.25.",
+      "**Don't** dávat ničivé akci plné červené tlačítko vedle cedule; mimo ceduli patří danger quiet."
+    ]
+  }
+}

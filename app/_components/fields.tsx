@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { FieldError } from "./ActionForm";
 
 export const inputClass =
-  "mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
+  "mt-1 block min-h-10 w-full rounded-xs border-[1.5px] border-neutral-400 bg-white px-3 py-2 text-[0.95rem] text-ink placeholder:text-neutral-600 hover:border-neutral-600 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink focus-visible:shadow-none";
 
 export function Field({
   label,
@@ -17,11 +17,11 @@ export function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="block text-sm font-medium text-stone-700">
+      <label htmlFor={name} className="block text-sm font-bold text-ink">
         {label}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-stone-500">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-neutral-700">{hint}</p>}
       <FieldError name={name} />
     </div>
   );

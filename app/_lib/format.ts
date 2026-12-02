@@ -37,8 +37,8 @@ const monthShort = new Intl.DateTimeFormat("cs-CZ", { month: "short", timeZone: 
 
 /** Celé koruny pro KPI – haléře na přehledu jen ruší. */
 export const formatMoneyWhole = (value: number) => czkWhole.format(Math.round(value));
-/** Krátký zápis do grafu: 12,4 tis. */
-export const formatMoneyCompact = (value: number) => `${czkCompact.format(value)} Kč`;
+/** Krátký zápis do grafu: 12,4 tis. (měnu doplní graf, na mobilu ji vynechá). */
+export const formatMoneyCompact = (value: number) => czkCompact.format(value);
 
 const monthDate = (key: string) => new Date(`${key}-15T00:00:00Z`);
 /** "2026-12" → "prosinec 2026" */
@@ -46,9 +46,9 @@ export const formatMonth = (key: string) => monthLong.format(monthDate(key));
 /** "2026-12" → "pro" */
 export const formatMonthShort = (key: string) => monthShort.format(monthDate(key)).replace(".", "");
 
-/** Změna v procentech se šipkou: "▲ 12 %" / "▼ 5 %". */
+/** Změna v procentech se znaménkem: "+12 %" / "−5 %". Směr kreslí ikona TrendMark. */
 export function formatPercentChange(pct: number) {
-  return `${pct >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(pct))} %`;
+  return `${pct >= 0 ? "+" : "−"}${Math.abs(Math.round(pct))} %`;
 }
 
 /** České tvary podle počtu: plural(5, "produkt", "produkty", "produktů") → "5 produktů". */

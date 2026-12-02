@@ -16,7 +16,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/zakazn
       <Card>
         <form className="mb-4 flex flex-wrap gap-2">
           <input name="q" defaultValue={search} placeholder="Jméno, e-mail nebo telefon" className={`${inputClass} mt-0 max-w-sm`} />
-          <button className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm hover:bg-stone-50">Hledat</button>
+          <button className="rounded-xs border border-neutral-300 bg-white px-4 py-2 text-sm hover:bg-neutral-50">Hledat</button>
         </form>
         {customers.length === 0 ? (
           <Empty>Nikdo nenalezen.</Empty>
@@ -35,7 +35,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/zakazn
               {customers.map((c) => (
                 <tr key={c.id}>
                   <td>
-                    <Link href={`/zakaznici/${c.id}`} className="font-medium hover:underline">
+                    <Link href={`/zakaznici/${c.id}`} className="font-bold hover:underline">
                       {c.lastName} {c.firstName}
                     </Link>
                   </td>

@@ -12,12 +12,12 @@ export default async function CategoriesPage() {
     <>
       <PageHeader title="Kategorie">Produkt může patřit do více kategorií zároveň.</PageHeader>
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Card>
             {categories.length === 0 ? (
               <Empty>Zatím žádné kategorie.</Empty>
             ) : (
-              <ul className="divide-y divide-stone-100">
+              <ul className="divide-y divide-neutral-100">
                 {categories.map((c) => (
                   <li key={c.id} className="flex flex-wrap items-start gap-3 py-3">
                     <ActionForm action={renameCategoryAction.bind(null, c.id)} className="flex flex-1 flex-wrap items-start gap-2">
@@ -27,7 +27,7 @@ export default async function CategoriesPage() {
                       </div>
                       <SubmitButton variant="secondary">Přejmenovat</SubmitButton>
                     </ActionForm>
-                    <Link href={`/produkty?kategorie=${c.id}`} className="py-2 text-sm text-primary-ink hover:underline">
+                    <Link href={`/produkty?kategorie=${c.id}`} className="py-2 text-sm font-bold text-ink underline decoration-1 hover:decoration-2">
                       {c.productCount} produktů
                     </Link>
                     {c.productCount === 0 && (

@@ -19,7 +19,7 @@ export default async function StockPage() {
           </>
         }
       >
-        Čísla ve tvaru <b>na skladě</b> / <span className="text-stone-500">z toho rezervováno</span>. Volné = na skladě − rezervováno.
+        Čísla ve tvaru <b>na skladě</b> / <span className="text-neutral-700">z toho rezervováno</span>. Volné = na skladě − rezervováno.
       </PageHeader>
       <Card>
         {rows.length === 0 ? (
@@ -41,16 +41,16 @@ export default async function StockPage() {
               {rows.map((r) => (
                 <tr key={r.id} className={rowColor[r.health]}>
                   <td>
-                    <Link href={`/produkty/${r.id}`} className="font-medium hover:underline">{r.name}</Link>
-                    <div className="font-mono text-xs text-stone-500">{r.code}</div>
+                    <Link href={`/produkty/${r.id}`} className="font-bold hover:underline">{r.name}</Link>
+                    <div className="text-sm text-neutral-700">{r.code}</div>
                   </td>
                   {r.byWarehouse.map((c) => (
                     <td key={c.warehouseId} className="text-right whitespace-nowrap">
                       <b>{c.quantity}</b>
-                      {c.reserved > 0 && <span className="text-stone-500"> / {c.reserved}</span>}
+                      {c.reserved > 0 && <span className="text-neutral-700"> / {c.reserved}</span>}
                     </td>
                   ))}
-                  <td className="text-right font-semibold">{r.free}</td>
+                  <td className="text-right font-bold">{r.free}</td>
                   <td className="text-right">{r.minStock}</td>
                   <td><HealthBadge health={r.health} /></td>
                 </tr>

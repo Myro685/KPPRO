@@ -16,8 +16,8 @@ export default async function NewOrderPage({ searchParams }: PageProps<"/objedna
       <PageHeader title="Nová objednávka">
         Při uložení se zboží rezervuje. Když na kteroukoli položku nejsou volné zásoby, objednávka se celá odmítne.
       </PageHeader>
-      <Card>
-        <ActionForm action={createOrderAction} className="max-w-3xl space-y-4">
+      <Card width="wideForm">
+        <ActionForm action={createOrderAction} className="space-y-4">
           <Select
             label="Zákazník"
             name="customerId"
