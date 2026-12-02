@@ -138,3 +138,18 @@ export async function updateProduct(id: number, input: unknown) {
 export function listWarehouses() {
   return warehouseRepo.listWarehouses(db());
 }
+
+/** Založí sklad a všem existujícím produktům na něm vytvoří nulový stav. */
+export async function createWarehouse(data: {
+  code: string;
+  name: string;
+  address?: string | null;
+  priority: number;
+}) {
+  return runInTransaction(async (tx) => {
+    const warehouse = await warehouseRepo.insertWarehouse(tx, data);
+    const products = await productRepo.listProductsWithStock(tx);
+    for (const p of products) await stockRepo.ensureStockRows(tx, p.id, [warehouse.id]);
+    return warehouse;
+  });
+}

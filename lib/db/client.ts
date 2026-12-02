@@ -26,6 +26,13 @@ export function getDb(): Database {
   return globalForDb.__skladDb;
 }
 
+/** Uzavře sdílený pool (pro skripty, které po doběhnutí končí). */
+export async function closeDb(): Promise<void> {
+  await globalForDb.__skladPool?.end();
+  globalForDb.__skladPool = undefined;
+  globalForDb.__skladDb = undefined;
+}
+
 /** Jen pro testy: podstrčí databázi (např. z Testcontaineru). */
 export function setDb(db: Database): void {
   globalForDb.__skladDb = db;
