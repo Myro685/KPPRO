@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useActionState, useContext, type ReactNode } from "react";
+import { createContext, startTransition, useActionState, useContext, type ReactNode } from "react";
 import type { ActionState } from "@/app/_lib/actionResult";
 
 type Action = (state: ActionState, formData: FormData) => Promise<ActionState>;
@@ -26,7 +26,17 @@ export function ActionForm({
   const [state, formAction, pending] = useActionState(action, {});
   return (
     <FormStateContext.Provider value={{ state, pending }}>
-      <form action={formAction} className={className ?? "space-y-4"}>
+      <form
+        action={formAction}
+        // React by po odeslání formulář vyprázdnil i při chybě; takhle zůstanou vyplněné
+        // hodnoty zachované a uživatel jen opraví chybné pole.
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          startTransition(() => formAction(data));
+        }}
+        className={className ?? "space-y-4"}
+      >
         {state.error && (
           <p role="alert" className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
             {state.error}
