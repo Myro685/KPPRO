@@ -7,7 +7,7 @@ zásoby ve dvou skladech (Hradec a garáž v Třebechovicích) a objednávky zá
 objednávku, na kterou nejsou volné zásoby**, a každou změnu stavu zásob zapisuje do knihy pohybů, takže
 jde vždy dohledat, proč je na skladě 17 kusů a ne 20.
 
-Podrobná technická dokumentace: [`docs/dokumentace.pdf`](docs/dokumentace.pdf).
+Dokumentace ve školní šabloně: [`docs/dokumentace.docx`](docs/dokumentace.docx). Podrobnější technická dokumentace (architektura, testy, spuštění, práce s AI): [`docs/dokumentace.pdf`](docs/dokumentace.pdf).
 
 ## Co aplikace umí
 
@@ -98,6 +98,7 @@ Otevřené body zadání (O1–O5) a další návrhová rozhodnutí. Podrobněji
 | R11 | Obrat po kategoriích | Počítá se z **expedovaných** objednávek v měsíci expedice, za ceny z objednávky. Produkt ve více kategoriích se započítá do každé z nich; celkový obrat je zobrazen zvlášť bez dvojího započtení. |
 | R12 | Přihlášení | Aplikace je interní nástroj pro jednoho podnikatele a dva počítače v kanceláři, přihlášení zadání nevyžaduje – **neřeší se**. Při nasazení mimo lokální síť je třeba ho doplnit. |
 | R13 | Poštovné, faktury | Mimo rozsah (poštovné počítá e-shop, faktury „zatím ne“). Model počítá s tím, že faktura bude navázaná na objednávku. |
+| R15 | Vzhled rozhraní | Orientační značení: žlutá jen pro „co dál“ a místo v navigaci, stav vždy s ikonou nebo textem (paleta bezpečná pro barvoslepé). Písmo je v projektu, aplikace funguje bez internetu. Pravidla jsou v `DESIGN.md`. |
 
 ## Použití AI
 
