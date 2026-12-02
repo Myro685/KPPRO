@@ -30,11 +30,15 @@ export default async function StockPage() {
               <tr>
                 <th>Produkt</th>
                 {warehouses.map((w) => (
-                  <th key={w.id} className="text-right">{w.name}</th>
+                  <th key={w.id} className="text-right">
+                    {/* Na mobilu jen první slovo (Hradec, Garáž), aby se tabulka vešla na šířku. */}
+                    <span className="sm:hidden">{w.name.split(" ")[0]}</span>
+                    <span className="hidden sm:inline">{w.name}</span>
+                  </th>
                 ))}
-                <th className="text-right">Volné celkem</th>
-                <th className="text-right">Minimum</th>
-                <th>Stav</th>
+                <th className="text-right">Volné<span className="hidden sm:inline"> celkem</span></th>
+                <th className="hidden text-right sm:table-cell">Minimum</th>
+                <th className="hidden sm:table-cell">Stav</th>
               </tr>
             </thead>
             <tbody>
@@ -43,6 +47,10 @@ export default async function StockPage() {
                   <td>
                     <Link href={`/produkty/${r.id}`} className="font-bold hover:underline">{r.name}</Link>
                     <div className="text-sm text-neutral-700">{r.code}</div>
+                    {/* Na mobilu je stav pod názvem; sloupce Minimum a Stav se zobrazí až na širší obrazovce. */}
+                    {r.health !== "OK" && (
+                      <div className="mt-1 sm:hidden"><HealthBadge health={r.health} /></div>
+                    )}
                   </td>
                   {r.byWarehouse.map((c) => (
                     <td key={c.warehouseId} className="text-right whitespace-nowrap">
@@ -51,8 +59,8 @@ export default async function StockPage() {
                     </td>
                   ))}
                   <td className="text-right font-bold">{r.free}</td>
-                  <td className="text-right">{r.minStock}</td>
-                  <td><HealthBadge health={r.health} /></td>
+                  <td className="hidden text-right sm:table-cell">{r.minStock}</td>
+                  <td className="hidden sm:table-cell"><HealthBadge health={r.health} /></td>
                 </tr>
               ))}
             </tbody>

@@ -34,10 +34,10 @@ export default async function OrdersPage({ searchParams }: PageProps<"/objednavk
             <thead>
               <tr>
                 <th>Č.</th>
-                <th>Vytvořena</th>
+                <th className="hidden sm:table-cell">Vytvořena</th>
                 <th>Zákazník</th>
-                <th className="text-right">Položek</th>
-                <th className="text-right">Celkem</th>
+                <th className="hidden text-right sm:table-cell">Položek</th>
+                <th className="hidden text-right sm:table-cell">Celkem</th>
                 <th>Stav</th>
               </tr>
             </thead>
@@ -45,10 +45,16 @@ export default async function OrdersPage({ searchParams }: PageProps<"/objednavk
               {orders.map((o) => (
                 <tr key={o.id}>
                   <td><Link href={`/objednavky/${o.id}`} className="font-bold hover:underline">#{o.id}</Link></td>
-                  <td className="whitespace-nowrap">{formatDateTime(o.createdAt)}</td>
-                  <td><Link href={`/zakaznici/${o.customerId}`} className="hover:underline">{o.customerName}</Link></td>
-                  <td className="text-right">{o.itemCount}</td>
-                  <td className="text-right">{formatMoney(o.total)}</td>
+                  <td className="hidden whitespace-nowrap sm:table-cell">{formatDateTime(o.createdAt)}</td>
+                  <td>
+                    <Link href={`/zakaznici/${o.customerId}`} className="hover:underline">{o.customerName}</Link>
+                    {/* Na mobilu se datum a částka vejdou pod jméno, aby byl stav vidět bez posouvání tabulky. */}
+                    <div className="text-sm text-neutral-700 sm:hidden">
+                      {formatDateTime(o.createdAt)} · {formatMoney(o.total)}
+                    </div>
+                  </td>
+                  <td className="hidden text-right sm:table-cell">{o.itemCount}</td>
+                  <td className="hidden text-right sm:table-cell">{formatMoney(o.total)}</td>
                   <td><StatusBadge status={o.status} /></td>
                 </tr>
               ))}
