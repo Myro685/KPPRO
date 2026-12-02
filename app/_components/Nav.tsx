@@ -21,14 +21,14 @@ export function Nav() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="border-b border-amber-900/20 bg-amber-800 text-amber-50">
+    <header className="border-b border-stone-950 bg-stone-900 text-stone-50">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="text-lg font-bold tracking-tight">
           Dřevěnka · sklad
         </Link>
         <button
           type="button"
-          className="rounded border border-amber-200/40 px-3 py-1 text-sm md:hidden"
+          className="rounded border border-stone-500 px-3 py-1 text-sm md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
         >
@@ -39,7 +39,7 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded px-3 py-1.5 text-sm ${isActive(l.href) ? "bg-amber-950/40 font-semibold" : "hover:bg-amber-900/40"}`}
+              className={`rounded px-3 py-1.5 text-sm ${isActive(l.href) ? "bg-stone-700 font-semibold" : "hover:bg-stone-800"}`}
             >
               {l.label}
             </Link>
@@ -47,13 +47,13 @@ export function Nav() {
         </nav>
       </div>
       {open && (
-        <nav className="flex flex-col border-t border-amber-200/20 px-4 py-2 md:hidden">
+        <nav className="flex flex-col border-t border-stone-700 px-4 py-2 md:hidden">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className={`rounded px-3 py-2 text-sm ${isActive(l.href) ? "bg-amber-950/40 font-semibold" : ""}`}
+              className={`rounded px-3 py-2 text-sm ${isActive(l.href) ? "bg-stone-700 font-semibold" : ""}`}
             >
               {l.label}
             </Link>

@@ -18,7 +18,7 @@ export function PageHeader({ title, actions, children }: { title: string; action
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "secondary" }) {
   const styles =
     variant === "primary"
-      ? "bg-amber-700 text-white hover:bg-amber-800"
+      ? "bg-primary text-white hover:bg-primary-ink"
       : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50";
   return (
     <Link href={href} className={`inline-block rounded-md px-4 py-2 text-sm font-medium ${styles}`}>
@@ -53,10 +53,10 @@ export function Table({ children }: { children: ReactNode }) {
 }
 
 const statusStyles: Record<OrderStatus, string> = {
-  NEW: "bg-sky-100 text-sky-800",
-  PAID: "bg-indigo-100 text-indigo-800",
-  SHIPPED: "bg-green-100 text-green-800",
-  CANCELLED: "bg-stone-200 text-stone-700",
+  NEW: "bg-primary/10 text-primary-ink",
+  PAID: "bg-warn/15 text-warn-ink",
+  SHIPPED: "bg-good/10 text-good-ink",
+  CANCELLED: "bg-stone-100 text-stone-600",
 };
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
@@ -68,9 +68,9 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
 }
 
 const healthStyles: Record<StockHealth, { cls: string; label: string }> = {
-  OUT: { cls: "bg-red-100 text-red-800", label: "Vyprodáno" },
-  LOW: { cls: "bg-amber-100 text-amber-800", label: "Pod minimem" },
-  OK: { cls: "bg-green-100 text-green-800", label: "V pořádku" },
+  OUT: { cls: "bg-bad/10 text-bad-ink", label: "Vyprodáno" },
+  LOW: { cls: "bg-warn/15 text-warn-ink", label: "Pod minimem" },
+  OK: { cls: "bg-good/10 text-good-ink", label: "V pořádku" },
 };
 
 export function HealthBadge({ health }: { health: StockHealth }) {

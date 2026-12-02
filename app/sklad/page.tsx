@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ButtonLink, Card, Empty, HealthBadge, PageHeader, Table } from "@/app/_components/ui";
 import { getStockOverview } from "@/lib/services/stockService";
 
-const rowColor = { OUT: "bg-red-50", LOW: "bg-amber-50", OK: "" } as const;
+const rowColor = { OUT: "bg-bad/5", LOW: "bg-warn/5", OK: "" } as const;
 
 export default async function StockPage() {
   const { warehouses, rows } = await getStockOverview();

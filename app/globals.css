@@ -1,9 +1,27 @@
 @import "tailwindcss";
 
+/*
+ * Barevný jazyk aplikace (paleta bezpečná pro barvoslepé, kontrast textu min. 4.5:1).
+ * Barva nese VÝZNAM, ne dekoraci – všechno ostatní je šedé:
+ *   primary  modrá      primární data a akce
+ *   good     tyrkysová  v pořádku, nad cílem
+ *   warn     oranžová   pozor, blíží se hranici
+ *   bad      červená    problém, vyžaduje akci
+ * Varianta *-ink je tmavší odstín pro text na světlém pozadí.
+ */
 @theme inline {
   --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-primary: #0077bb;
+  --color-primary-ink: #005a8c;
+  --color-good: #009988;
+  --color-good-ink: #00665b;
+  --color-warn: #ee7733;
+  --color-warn-ink: #9a4510;
+  --color-bad: #cc3311;
+  --color-bad-ink: #a3290d;
 }
 
 body {
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }

@@ -27,7 +27,7 @@ export default async function CategoriesPage() {
                       </div>
                       <SubmitButton variant="secondary">Přejmenovat</SubmitButton>
                     </ActionForm>
-                    <Link href={`/produkty?kategorie=${c.id}`} className="py-2 text-sm text-amber-800 hover:underline">
+                    <Link href={`/produkty?kategorie=${c.id}`} className="py-2 text-sm text-primary-ink hover:underline">
                       {c.productCount} produktů
                     </Link>
                     {c.productCount === 0 && (

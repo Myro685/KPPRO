@@ -13,7 +13,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/objednavk
     <Link
       key={label}
       href={s ? `/objednavky?stav=${s}` : "/objednavky"}
-      className={`rounded-full px-3 py-1 text-sm ${status === s ? "bg-amber-800 text-white" : "bg-white text-stone-700 ring-1 ring-stone-300 hover:bg-stone-50"}`}
+      className={`rounded-full px-3 py-1 text-sm ${status === s ? "bg-stone-800 text-white" : "bg-white text-stone-700 ring-1 ring-stone-300 hover:bg-stone-50"}`}
     >
       {label}
     </Link>

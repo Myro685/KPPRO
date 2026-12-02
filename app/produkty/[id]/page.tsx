@@ -29,7 +29,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
         }
       >
         <span className="font-mono">{product.code}</span>
-        {!product.active && <span className="ml-2 font-semibold text-red-700">Neprodává se</span>}
+        {!product.active && <span className="ml-2 font-semibold text-bad-ink">Neprodává se</span>}
       </PageHeader>
 
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
@@ -88,7 +88,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/produkty
 
       <Card
         title="Historie pohybů"
-        actions={<Link href={`/pohyby?produkt=${id}`} className="text-sm text-amber-800 hover:underline">Filtrovat v pohybech</Link>}
+        actions={<Link href={`/pohyby?produkt=${id}`} className="text-sm text-primary-ink hover:underline">Filtrovat v pohybech</Link>}
       >
         <MovementTable movements={movements} hideProduct />
       </Card>

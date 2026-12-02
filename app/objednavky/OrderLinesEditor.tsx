@@ -68,13 +68,13 @@ export function OrderLinesEditor({ products }: { products: ProductOption[] }) {
             <button
               type="button"
               onClick={() => setLines((ls) => (ls.length > 1 ? ls.filter((l) => l.key !== line.key) : ls))}
-              className="rounded px-2 py-1 text-sm text-red-700 hover:bg-red-50"
+              className="rounded px-2 py-1 text-sm text-bad-ink hover:bg-bad/10"
               aria-label="Odebrat řádek"
             >
               ✕
             </button>
             {over && (
-              <p className="w-full text-sm text-amber-700">
+              <p className="w-full text-sm text-warn-ink">
                 Pozor: volných je jen {p.free} ks, objednávka bude odmítnuta.
               </p>
             )}
