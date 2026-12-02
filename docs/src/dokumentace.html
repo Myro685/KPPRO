@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Dokumentace – Dřevěnka sklad</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  :root { --blue: #0a8fd0; --ink: #1f2328; --muted: #5b6570; --line: #d0d7de; --soft: #f3f6f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { color: var(--blue); font-size: 22pt; margin: 0 0 4pt; }
+  h2 { color: var(--blue); font-size: 15pt; margin: 0 0 8pt; padding-top: 2pt; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: #24292f; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 7pt 9pt; margin: 0 0 9pt; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10pt; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--line); padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 600; }
+  .page { page-break-before: always; }
+  .topline { border-top: 2.5pt solid var(--blue); padding-top: 4pt; color: var(--muted); font-size: 9pt; display: flex; justify-content: space-between; }
+  .title { margin-top: 70pt; }
+  .title .sub { color: var(--blue); font-size: 13pt; font-weight: 600; margin-bottom: 26pt; }
+  .meta th { width: 34%; }
+  .meta td, .meta th { font-size: 10.5pt; padding: 6pt 8pt; }
+  .fill { background: #fff3b0; }
+  .note { color: var(--muted); font-size: 9.3pt; }
+  .fig { text-align: center; margin: 6pt 0 10pt; }
+  .fig img, .fig svg { max-width: 100%; }
+  .fig .cap { color: var(--muted); font-size: 9pt; margin-top: 3pt; }
+  .nowrap { white-space: nowrap; }
+  .avoid { page-break-inside: avoid; }
+  .toc li { margin-bottom: 1pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ TITULNÍ STRANA ============ -->
+<div class="topline"><span>Pokročilé programování (PPRO), zimní semestr 2026/2027</span><span>FIM UHK</span></div>
+<div class="title">
+  <h1>Dokumentace semestrálního projektu</h1>
+  <div class="sub">Dřevěnka – sklad pro malý e-shop</div>
+  <table class="meta">
+    <tr><th>Název projektu</th><td>Dřevěnka – sklad pro malý e-shop</td></tr>
+    <tr><th>Zvolené zadání</th><td>B – Sklad pro malý e-shop</td></tr>
+    <tr><th>Jméno a příjmení</th><td>Miroslav Grund</td></tr>
+    <tr><th>Studijní obor</th><td class="fill">DOPLNIT studijní obor</td></tr>
+    <tr><th>Akademický rok</th><td>2026/2027</td></tr>
+    <tr><th>Repozitář na GitHubu</th><td>https://github.com/Myro685/KPPRO</td></tr>
+    <tr><th>Datum poslední úpravy</th><td>2. 12. 2026</td></tr>
+  </table>
+  <h3>Obsah</h3>
+  <ol class="toc">
+    <li>Popis řešení (úvod)</li>
+    <li>Rozhodnutí</li>
+    <li>Změny požadované klientem</li>
+    <li>Datový model</li>
+    <li>Architektura</li>
+    <li>Použité technologie</li>
+    <li>Spuštění</li>
+    <li>Testy</li>
+    <li>Protokol o zacyklení</li>
+    <li>Přiznání práce s AI</li>
+  </ol>
+</div>
+
+<!-- ============ 1. POPIS ŘEŠENÍ ============ -->
+<div class="page"></div>
+<h2>1. Popis řešení</h2>
+<p><b>Pro koho a jaký problém řeší.</b> Klientem je Petr Doležal, Dřevěnka s.r.o., který prodává dřevěné hračky přes
+e-shop. Dosud vede zboží v jednom excelovém souboru otevřeném na třech počítačích a zásoby má ve dvou skladech:
+v Hradci Králové a v garáži v Třebechovicích. Zhruba dvakrát měsíčně prodá zboží, které nemá, a musí zákazníkovi
+volat s omluvou. Pohyby mezi sklady se neevidují vůbec, takže nejde zjistit, kam se zboží „ztratilo“.</p>
+<p><b>Co aplikace dělá.</b> Webová aplikace Dřevěnka – sklad eviduje produkty zařazené do více kategorií, stav zásob
+každého produktu v každém skladu a objednávky zákazníků s položkami. Hlavní funkce:</p>
+<ul>
+  <li><b>Odmítnutí objednávky bez zásob.</b> Při uložení objednávky se zboží rezervuje. Pokud na kteroukoli položku
+  nejsou volné zásoby, celá objednávka se odmítne a recepce hned vidí, čeho a kolik chybí.</li>
+  <li><b>Dohledatelnost.</b> Každý příjem, výdej k objednávce, přesun mezi sklady i inventura je záznam v knize pohybů
+  se stavem po pohybu. U výdeje je vidět sklad i objednávka, takže jde odpovědět na otázku „kde je ta káča, co jsem ji měl minulý týden“.</li>
+  <li><b>Přesuny mezi sklady a inventura</b> – sezónní zboží se z garáže převáží do Hradce, nesoulad s realitou se srovná inventurou.</li>
+  <li><b>Co doobjednat</b> – na úvodní stránce barevně produkty, jejichž volná zásoba klesla pod minimum.</li>
+  <li><b>Obrat po kategoriích za měsíc</b> – „co mě živí“.</li>
+</ul>
+<p><b>Jak je postavená.</b> Aplikace je jeden webový server (Next.js, TypeScript), který vykresluje stránky na serveru
+a formuláře zpracovává serverovými akcemi. Kód je rozdělený do tří vrstev: prezentace (stránky), aplikační logika
+(služby s obchodními pravidly) a datová vrstva (repozitáře s dotazy do databáze). Data jsou uložená v relační
+databázi PostgreSQL, která běží v Docker kontejneru. Schéma vzniká verzovanými SQL migracemi. Celý systém (databáze
+a aplikace) se spouští příkazem <code>docker compose up</code>. Aplikace se při startu sama zmigruje a do prázdné
+databáze vloží syntetická testovací data. Rozhraní je v češtině a funguje i na mobilu, protože klient je „půlku dne ve skladu“.</p>
+
+<!-- ============ 2. ROZHODNUTÍ ============ -->
+<h2 style="margin-top:14pt">2. Rozhodnutí</h2>
+<p>Každé návrhové rozhodnutí je jeden řádek. Body O1–O5 odpovídají otevřeným bodům, které klient nechal nedořešené
+(zadání B, „Co klient nemá dořešené“). Stejný přehled je v souboru README.md v oddílu Rozhodnutí.</p>
+<table>
+  <tr><th style="width:7%">Č.</th><th style="width:30%">Rozhodnutí</th><th>Důvod</th><th style="width:12%">Datum</th></tr>
+  <tr><td>R1</td><td>Webová aplikace v Next.js 16 (TypeScript), stránky vykreslované na serveru</td><td>Jeden jazyk pro celou aplikaci, formuláře přes serverové akce bez samostatně psaného API. Klient potřebuje jen prohlížeč, i v mobilu.</td><td class="nowrap">2. 12. 2026</td></tr>
+  <tr><td>R2</td><td>Databáze PostgreSQL 17 v Dockeru</td><td>Zadání žádá relační databázi v kontejneru. PostgreSQL má transakce se zamykáním řádků (FOR UPDATE), kontroly CHECK a české řazení (ICU).</td><td>2. 12. 2026</td></tr>
+  <tr><td>R3</td><td>ORM Drizzle, migrace jako SQL soubory ve složce <code>drizzle/</code></td><td>Migrace jsou čitelné SQL, dotazy v kódu odpovídají SQL. Na rozdíl od Prismy nepotřebuje generovaného klienta ani binární engine v kontejneru.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R4</td><td>Tři vrstvy <code>app → lib/services → lib/repositories</code>, hlídané ESLintem</td><td>Směr závislostí je vynucený pravidlem <code>no-restricted-imports</code>, ne jen dohodou: import databáze ze stránky je chyba lintu.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R5</td><td>Testy: Vitest, integrační testy přes Testcontainers</td><td>Integrační test si sám spustí čistý PostgreSQL a provede na něm produkční migrace. Netestuje se proti náhražce databáze, takže se ověří i zámky a CHECK.</td><td>2. 12. 2026</td></tr>
+  <tr><td>O1</td><td>Objednávka ze dvou skladů je povolená</td><td>Položka se vezme celá z jednoho skladu, pokud to jde (přednost má Hradec), aby šla jedna zásilka. Jinak se rozdělí podle priority skladů. Rozdělení je uložené v <code>order_item_allocations</code>, takže je vidět, odkud se co vydalo.</td><td>2. 12. 2026</td></tr>
+  <tr><td>O2</td><td>„Dost zásob“ = volná zásoba (fyzický stav − rezervace); rezervace při přijetí, odečtení při expedici</td><td>Kdyby se počítal jen fyzický stav, dvě rozpracované objednávky by mohly prodat tentýž kus. Fyzický stav se mění až při skutečném výdeji ze skladu.</td><td>2. 12. 2026</td></tr>
+  <tr><td>O3</td><td>Záporný stav je zakázaný, rozdíly srovnává inventura</td><td>Záporný počet kusů nemá fyzický smysl. Inventura zapíše skutečný stav a rozdíl jako pohyb, takže manko je dohledatelné. Pojistkou je CHECK v databázi.</td><td>2. 12. 2026</td></tr>
+  <tr><td>O4</td><td>Barevná varianta je samostatný produkt s vlastním kódem</td><td>Každá barva má jinou zásobu i minimum a skladník ji vydává zvlášť. Vlastnost „barva“ u produktu by zásoby po barvách nerozlišila.</td><td>2. 12. 2026</td></tr>
+  <tr><td>O5</td><td>Položky jde měnit až do expedice, i po zaplacení</td><td>Dnes se to řeší telefonem a stává se to. Navýšení projde kontrolou zásob, snížení uvolní rezervaci. Vrácení peněz je mimo systém. Po expedici se objednávka nemění.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R6</td><td>Prodejní cena se kopíruje do položky objednávky (<code>unit_price</code>)</td><td>Klient trvá na tom, že se cena v objednávce nesmí zpětně změnit při úpravě ceníku.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R7</td><td>Kniha pohybů <code>stock_movements</code> se stavem po pohybu, jen přidávání</td><td>Klient chce vidět, „proč jich je sedmnáct a ne dvacet“. Testy ověřují, že součet pohybů je vždy roven stavu skladu.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R8</td><td>Zamykání řádků zásob (<code>SELECT … FOR UPDATE</code>) v pevném pořadí</td><td>Bez zámku by dvě souběžné objednávky mohly obě projít kontrolou na posledním kusu. Pevné pořadí zamykání brání deadlocku.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R9</td><td>Zákazník se nemaže a je jednoznačně určen e-mailem</td><td>Zákazník se vrací s reklamacemi. Mazání aplikace nenabízí a databáze ho blokuje cizím klíčem.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R10</td><td>Expedice bez zaplacení je povolená (dobírka), s potvrzením</td><td>E-shopy běžně posílají na dobírku. Potvrzovací dotaz brání omylu.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R11</td><td>Obrat se počítá z expedovaných objednávek v měsíci expedice</td><td>Teprve expedované zboží je prodané. Produkt ve více kategoriích se počítá do každé z nich, celkový obrat je uvedený zvlášť.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R12</td><td>Bez přihlašování uživatelů</td><td>Interní nástroj jedné firmy v lokální síti, zadání přihlášení nevyžaduje. Při nasazení na internet je potřeba ho doplnit.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R13</td><td>Poštovné a faktury mimo rozsah</td><td>Poštovné počítá e-shop, faktury „zatím ne“. Faktura půjde později navázat na objednávku bez změny stávajících tabulek.</td><td>2. 12. 2026</td></tr>
+  <tr><td>R14</td><td>České řazení textů (kolace <code>cs-CZ-x-icu</code>, migrace 0001)</td><td>Bez ní se „Šťastný“ řadil až za „Zelený“ a „Káča“ za „Kuželky“.</td><td>2. 12. 2026</td></tr>
+</table>
+
+<!-- ============ 3. ZMĚNY OD KLIENTA ============ -->
+<h2>3. Změny požadované klientem</h2>
+<p>Každý požadavek, se kterým klient během semestru přišel, je jeden řádek.</p>
+<table>
+  <tr><th style="width:7%">Č.</th><th style="width:12%">Datum</th><th style="width:30%">Požadavek klienta</th><th>Řešení a dopad na návrh</th><th style="width:11%">Stav</th></tr>
+  <tr><td>Z1</td><td class="fill">doplnit</td><td class="fill">Zatím žádný zaznamenaný požadavek – doplnit podle konzultací na cvičení.</td><td></td><td></td></tr>
+</table>
+
+<!-- ============ 4. DATOVÝ MODEL ============ -->
+<div class="page"></div>
+<h2>4. Datový model</h2>
+<p>Model má 10 tabulek. Dvě vazby M:N jsou v diagramu zvýrazněné oranžově: <b>produkt–kategorie</b>
+(<code>product_categories</code>) a <b>objednávka–produkt</b> (<code>order_items</code>, vazba s vlastními atributy
+množství a cena).</p>
+<div class="fig">
+  <img src="er-diagram.svg" alt="ER diagram">
+  <div class="cap">Obrázek 1: ER diagram (vygenerovaný skriptem <code>docs/src/er-diagram.mjs</code>, odpovídá <code>lib/db/schema.ts</code>)</div>
+</div>
+
+<h3>Entity a jejich klíčové atributy</h3>
+<table>
+  <tr><th style="width:24%">Tabulka</th><th>Význam a klíčové atributy</th></tr>
+  <tr><td><code>categories</code></td><td>Kategorie zboží („Pro batolata“, „Dárky do 500 Kč“). <code>name</code> je unikátní.</td></tr>
+  <tr><td><code>products</code></td><td>Produkt. <code>code</code> (unikátní, např. KAC-CER), <code>name</code>, <code>purchase_price</code>, <code>sale_price</code>, <code>min_stock</code> (minimální zásoba pro hlídání), <code>active</code> (neaktivní produkt nejde objednat, ale zůstává v historii).</td></tr>
+  <tr><td><code>product_categories</code></td><td><b>Vazba M:N</b> produkt–kategorie. Složený primární klíč (<code>product_id</code>, <code>category_id</code>).</td></tr>
+  <tr><td><code>warehouses</code></td><td>Sklad. <code>code</code>, <code>name</code>, <code>priority</code> – nižší číslo = sklad, ze kterého se vydává přednostně (Hradec 1, garáž 2).</td></tr>
+  <tr><td><code>stock_levels</code></td><td>Stav jednoho produktu v jednom skladu. Klíč (<code>product_id</code>, <code>warehouse_id</code>). <code>quantity</code> = fyzicky na skladě, <code>reserved</code> = z toho drží rozpracované objednávky. CHECK: <code>quantity ≥ 0</code> a <code>0 ≤ reserved ≤ quantity</code>.</td></tr>
+  <tr><td><code>stock_movements</code></td><td>Kniha pohybů. <code>type</code> (RECEIPT příjem, ISSUE výdej, TRANSFER_OUT/IN přesun, INVENTORY inventura), <code>quantity_change</code> (se znaménkem), <code>balance_after</code> (stav po pohybu), volitelně <code>order_id</code> (výdej k objednávce) a <code>transfer_id</code> (spojuje oba pohyby jednoho přesunu), <code>note</code>.</td></tr>
+  <tr><td><code>customers</code></td><td>Zákazník. <code>email</code> je unikátní a zákazníka jednoznačně určuje; kontakt a adresa.</td></tr>
+  <tr><td><code>orders</code></td><td>Objednávka. <code>customer_id</code>, <code>status</code> (NEW, PAID, SHIPPED, CANCELLED), časy <code>created_at</code>, <code>paid_at</code>, <code>shipped_at</code>, <code>cancelled_at</code>, <code>note</code>.</td></tr>
+  <tr><td><code>order_items</code></td><td><b>Vazba M:N</b> objednávka–produkt s atributy <code>quantity</code> a <code>unit_price</code> (cena v okamžiku objednání). Dvojice (<code>order_id</code>, <code>product_id</code>) je unikátní.</td></tr>
+  <tr><td><code>order_item_allocations</code></td><td>Ze kterého skladu a kolik kusů se položka bere. Do expedice jde o rezervaci, po expedici o skutečný výdej.</td></tr>
+</table>
+
+<h3>Vazby</h3>
+<ul>
+  <li>Kategorie 1:N <code>product_categories</code> N:1 produkt – dohromady M:N.</li>
+  <li>Zákazník 1:N objednávka; objednávka 1:N <code>order_items</code> N:1 produkt – dohromady M:N.</li>
+  <li>Produkt 1:N <code>stock_levels</code> N:1 sklad (stav zásob je jeden řádek pro každou dvojici).</li>
+  <li>Položka objednávky 1:N alokace N:1 sklad.</li>
+  <li>Pohyb odkazuje na produkt, sklad a volitelně na objednávku.</li>
+</ul>
+<p>Cizí klíče na zákazníka, produkt a sklad mají <code>ON DELETE RESTRICT</code>: dokud na ně odkazuje historie,
+smazat je nejde. Tím je v databázi vynucené pravidlo, že se historie a zákazníci nemažou.</p>
+
+<!-- ============ 5. ARCHITEKTURA ============ -->
+<div class="page"></div>
+<h2>5. Architektura</h2>
+<div class="fig avoid">
+<svg viewBox="0 0 640 300" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <rect x="20" y="10" width="420" height="60" rx="8" fill="#e8f4fb" stroke="#0a8fd0"/>
+  <text x="34" y="34" font-weight="700" font-size="13">Prezentační vrstva – app/</text>
+  <text x="34" y="54">stránky (React Server Components), formuláře, server actions</text>
+  <rect x="20" y="100" width="420" height="60" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+  <text x="34" y="124" font-weight="700" font-size="13">Aplikační logika – lib/services/ (+ lib/domain/)</text>
+  <text x="34" y="144">pravidla skladu, validace vstupů, transakce</text>
+  <rect x="20" y="190" width="420" height="60" rx="8" fill="#eefbf0" stroke="#2f855a"/>
+  <text x="34" y="214" font-weight="700" font-size="13">Datová vrstva – lib/repositories/ (+ lib/db/)</text>
+  <text x="34" y="234">dotazy přes Drizzle ORM, zamykání řádků</text>
+  <line x1="230" y1="70" x2="230" y2="98" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="230" y1="160" x2="230" y2="188" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="440" y1="220" x2="498" y2="220" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="500" y="190" width="125" height="60" rx="8" fill="#f3f4f6" stroke="#666"/>
+  <text x="512" y="214" font-weight="700">PostgreSQL</text>
+  <text x="512" y="234">Docker kontejner</text>
+  <rect x="470" y="100" width="155" height="60" rx="8" fill="#ffffff" stroke="#999" stroke-dasharray="5 3"/>
+  <text x="482" y="124" font-weight="700">lib/domain/</text>
+  <text x="482" y="144">čisté funkce bez I/O</text>
+  <line x1="440" y1="130" x2="468" y2="130" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="20" y="285" fill="#555">Šipka = „smí volat / importovat“. Opačný směr zakazuje ESLint.</text>
+</svg>
+<div class="cap">Obrázek 2: Vrstvy aplikace a směr závislostí</div>
+</div>
+
+<h3>Prezentační vrstva (<code>app/</code>)</h3>
+<p>Stránky Next.js (App Router) vykreslované na serveru a serverové akce (<code>actions.ts</code> v každé sekci).
+Akce jen převezme data z formuláře, zavolá službu a výsledek nebo chybu předá formuláři. Neobsahuje žádné
+obchodní pravidlo ani dotaz do databáze. Interaktivní jsou jen drobné klientské komponenty, například přidávání
+řádků do objednávky nebo mobilní menu.</p>
+
+<h3>Aplikační logika (<code>lib/services/</code>, <code>lib/domain/</code>)</h3>
+<p>Služby (<code>orderService</code>, <code>stockService</code>, <code>catalogService</code>, <code>customerService</code>,
+<code>reportService</code>) validují vstupy (knihovna zod), otevírají transakce a v nich vynucují pravidla klienta.
+Příklad: <code>createOrder</code> zamkne zásoby objednávaných produktů, spočítá rozdělení mezi sklady a buď všechno
+zarezervuje, nebo vyhodí chybu. Výpočty bez přístupu k datům (rozdělení mezi sklady, povolené přechody stavů,
+inventurní rozdíl) jsou čisté funkce v <code>lib/domain/</code>, a proto se dají jednotkově testovat bez databáze.</p>
+
+<h3>Datová vrstva (<code>lib/repositories/</code>, <code>lib/db/</code>)</h3>
+<p>Repozitáře jsou jediné místo, kde jsou dotazy do databáze (Drizzle ORM). Každá funkce dostane jako první parametr
+„executor“, tedy buď databázi, nebo běžící transakci. Služba tak může volat více repozitářů v jedné transakci,
+aniž by o databázi cokoli věděla. Schéma je v <code>lib/db/schema.ts</code>, migrace v <code>drizzle/</code>.</p>
+
+<h3>Jak je zajištěno, že závislosti vedou jen jedním směrem</h3>
+<ul>
+  <li><b>Pravidlo ESLintu</b> <code>no-restricted-imports</code> v <code>eslint.config.mjs</code>: soubory v <code>app/</code>
+  nesmí importovat <code>lib/repositories</code>, <code>lib/db</code>, <code>drizzle-orm</code> ani <code>pg</code>.
+  Služby nesmí importovat ORM, databázi ani Next.js. Repozitáře nesmí importovat služby ani stránky. Doménová logika
+  nesmí importovat nic z ostatních vrstev. Pravidlo jsem ověřil zkušebním souborem s importem repozitáře ze stránky –
+  <code>npm run lint</code> skončí chybou „Prezentační vrstva smí volat jen služby z lib/services“.</li>
+  <li><b>Struktura složek</b> odpovídá vrstvám, takže porušení je vidět už v cestě importu.</li>
+  <li><b>Služby nezávisí na Next.js.</b> Proto je volají i skript s testovacími daty a integrační testy, úplně mimo webový server.</li>
+</ul>
+
+<h3>Klíčový tok: objednávka a zásoby</h3>
+<table>
+  <tr><th style="width:24%">Událost</th><th>Co se stane se zásobou</th><th style="width:22%">Kniha pohybů</th></tr>
+  <tr><td>Přijetí objednávky (NEW)</td><td><code>reserved += n</code> na skladech podle rozdělení; při nedostatku se odmítne celá objednávka</td><td>–</td></tr>
+  <tr><td>Zaplacení (PAID)</td><td>beze změny</td><td>–</td></tr>
+  <tr><td>Expedice (SHIPPED)</td><td><code>quantity −= n</code>, <code>reserved −= n</code></td><td>ISSUE s odkazem na objednávku</td></tr>
+  <tr><td>Zrušení (CANCELLED)</td><td><code>reserved −= n</code></td><td>–</td></tr>
+  <tr><td>Příjem / přesun / inventura</td><td><code>quantity ± n</code> (přesun a inventura jen z volného zboží)</td><td>RECEIPT / TRANSFER_OUT + TRANSFER_IN / INVENTORY</td></tr>
+</table>
+
+<!-- ============ 6. TECHNOLOGIE ============ -->
+<div class="page"></div>
+<h2>6. Použité technologie</h2>
+<table>
+  <tr><th style="width:28%">Technologie</th><th>Proč byla zvolena</th></tr>
+  <tr><td>TypeScript 5</td><td>Typy hlídají práci s daty z databáze i formulářů už při překladu, v jednom jazyce pro celou aplikaci.</td></tr>
+  <tr><td>Next.js 16 (App Router), React 19</td><td>Server vykreslí stránky i zpracuje formuláře, takže odpadá samostatné API a stav na klientovi.</td></tr>
+  <tr><td>Tailwind CSS 4</td><td>Rychlé a konzistentní responzivní rozhraní bez vlastních CSS souborů, použitelné i v mobilu ve skladu.</td></tr>
+  <tr><td>PostgreSQL 17</td><td>Spolehlivé transakce, zamykání řádků, kontroly CHECK a české řazení, které pravidla skladu potřebují.</td></tr>
+  <tr><td>Drizzle ORM + drizzle-kit</td><td>Typově bezpečné dotazy blízké SQL a migrace jako čitelné SQL soubory.</td></tr>
+  <tr><td>node-postgres (pg)</td><td>Standardní ovladač PostgreSQL pro Node.js s poolem připojení.</td></tr>
+  <tr><td>zod 4</td><td>Validace vstupů z formulářů s českými chybovými hláškami u jednotlivých polí.</td></tr>
+  <tr><td>Vitest 5</td><td>Rychlý testovací framework s nativní podporou TypeScriptu.</td></tr>
+  <tr><td>Testcontainers</td><td>Integrační testy běží proti skutečnému PostgreSQL v Dockeru, který si test sám spustí a po sobě uklidí.</td></tr>
+  <tr><td>ESLint 9</td><td>Kromě kvality kódu hlídá i směr závislostí mezi vrstvami.</td></tr>
+  <tr><td>Docker, Docker Compose</td><td>Databáze i aplikace se spustí jedním příkazem stejně na každém počítači.</td></tr>
+  <tr><td>tsx</td><td>Spouští TypeScriptové skripty (migrace, testovací data) bez překladu předem.</td></tr>
+</table>
+
+<!-- ============ 7. SPUŠTĚNÍ ============ -->
+<h2>7. Spuštění</h2>
+<h3>Prerekvizity</h3>
+<ul>
+  <li><b>Docker Desktop</b> s Docker Compose v2 (na Windows Home navíc WSL 2: <code>wsl --install</code> jako správce a restart).</li>
+  <li><b>Git</b>. Node.js (verze 24) je potřeba jen pro spuštění testů a vývoj, ne pro běh aplikace.</li>
+  <li>Volné porty 3000 (aplikace) a 5433 (databáze); jde je změnit v <code>.env</code>.</li>
+</ul>
+<h3>Postup krok za krokem</h3>
+<ol>
+  <li>Naklonovat repozitář a přejít do něj:
+  <pre>git clone https://github.com/Myro685/KPPRO.git
+cd KPPRO</pre></li>
+  <li>Vytvořit konfigurační soubor z ukázky (obsahuje přihlašovací údaje k databázi, do gitu se nenahrává):
+  <pre>cp .env.example .env          (Windows PowerShell: Copy-Item .env.example .env)</pre></li>
+  <li>Spustit databázi i aplikaci:
+  <pre>docker compose up --build</pre>
+  První sestavení trvá několik minut. Aplikace je připravená, když se v logu objeví
+  „Migrace provedeny“, „Testovací data vložena“ a „Ready“.</li>
+  <li>Otevřít v prohlížeči <b>http://localhost:3000</b>.</li>
+  <li>Ukončení: <code>Ctrl+C</code>, případně <code>docker compose down</code>. Smazání dat a start načisto: <code>docker compose down -v</code>.</li>
+</ol>
+<h3>Adresy služeb a přihlašovací údaje</h3>
+<table>
+  <tr><th>Služba</th><th>Adresa</th><th>Přihlášení</th></tr>
+  <tr><td>Webová aplikace</td><td>http://localhost:3000</td><td>bez přihlášení (rozhodnutí R12)</td></tr>
+  <tr><td>PostgreSQL</td><td>localhost:5433, databáze <code>sklad</code></td><td>podle <code>.env</code>; ve vzoru uživatel <code>sklad</code>, heslo <code>zmente-me</code></td></tr>
+</table>
+<h3>Testovací data</h3>
+<p>Při prvním startu se do prázdné databáze vloží syntetická data (žádná reálná osobní data): sklady Hradec Králové
+a Garáž Třebechovice, 7 kategorií, 18 produktů (mezi nimi tři barvy káči jako samostatné produkty), 8 smyšlených
+zákazníků s adresami @example.com a 8 objednávek ve všech stavech – expedované, zaplacená objednávka rozdělená mezi
+dva sklady, rozpracované a zrušená. Dále jeden přesun z garáže do Hradce a jedna inventura s mankem. Několik produktů
+je záměrně pod minimem, aby byl vidět přehled „Co doobjednat“.</p>
+
+<!-- ============ 8. TESTY ============ -->
+<div class="page"></div>
+<h2>8. Testy</h2>
+<p>Testy používají framework <b>Vitest</b>. Celkem 41 testů, všechny procházejí.</p>
+<h3>Jednotkové testy – <code>tests/unit/</code> (28 testů, bez databáze)</h3>
+<ul>
+  <li><code>allocation.test.ts</code> – výpočet volné zásoby, rozdělení položky mezi sklady (přednost jednomu skladu,
+  rozdělení při nedostatku, ignorování rezervovaného zboží, odmítnutí při nedostatku), plán uvolnění rezervace.</li>
+  <li><code>order.test.ts</code> – povolené a zakázané přechody stavů objednávky, editovatelnost po zaplacení,
+  sloučení opakovaných produktů, kontrola množství, součet objednávky.</li>
+  <li><code>stock.test.ts</code> – inventurní rozdíl (manko, přebytek, zákaz napočítat méně, než je rezervováno),
+  pravidla přesunu, barevné hodnocení stavu zásob.</li>
+</ul>
+<h3>Integrační testy – <code>tests/integration/</code> (13 testů, skutečný PostgreSQL)</h3>
+<p>Test si přes <b>Testcontainers</b> spustí kontejner <code>postgres:17-alpine</code>, provede na něm produkční
+migrace a před každým testem vyprázdní tabulky. Volají se skutečné služby, včetně transakcí a zámků.</p>
+<ul>
+  <li>Přijetí objednávky rezervuje, expedice odepíše zásobu a zapíše výdej do knihy pohybů.</li>
+  <li>Objednávka bez dostatku zásob se odmítne a nic se neuloží; rezervace jiných objednávek se započítávají.</li>
+  <li><b>Souběh:</b> tři současné objednávky na poslední kus – projde právě jedna, ostatní skončí chybou nedostatku zásob.</li>
+  <li>Rozdělení položky mezi dva sklady a výdej z obou.</li>
+  <li>Zrušení uvolní rezervaci, zrušenou objednávku už nejde expedovat.</li>
+  <li>Změna ceníku nezmění cenu v přijaté objednávce.</li>
+  <li>Úprava položky po zaplacení jen do výše volných zásob.</li>
+  <li>Přesun zapíše oba pohyby se stejným <code>transfer_id</code>; rezervované zboží přesunout nejde.</li>
+  <li>Inventura srovná stav a zapíše rozdíl.</li>
+  <li>Databáze sama odmítne záporný stav (CHECK) a smazání zákazníka s objednávkou (cizí klíč).</li>
+  <li>V testech se průběžně ověřuje, že <b>součet pohybů v knize = fyzický stav</b> skladu.</li>
+</ul>
+<h3>Spuštění testů</h3>
+<pre>npm install
+npm test                   # všechny testy (integrační potřebují běžící Docker)
+npm run test:unit          # jen jednotkové
+npm run test:integration   # jen integrační
+npm run lint               # ESLint včetně kontroly vrstev
+npm run typecheck          # kontrola typů TypeScriptu</pre>
+
+<!-- ============ 9. PROTOKOL O ZACYKLENÍ ============ -->
+<div class="page"></div>
+<h2>9. Protokol o zacyklení</h2>
+<p><b>Situace.</b> Agent (Claude Code) měl připravit běžící databázi, aby šlo pokračovat migrací a integračními testy.
+Docker Desktop byl podle mě nainstalovaný, ale příkaz <code>docker info</code> hlásil, že se nedá připojit k démonovi.</p>
+<p><b>Jak se agent zacyklil.</b></p>
+<ol>
+  <li>Agent předpokládal, že Docker Desktop je v obvyklé cestě <code>C:\Program Files\Docker\Docker</code>, a pokusil se ho
+  spustit. Cesta neexistovala (instalace byla do uživatelského profilu). Správnou cestu dohledal až podle umístění
+  příkazu <code>docker</code>.</li>
+  <li>Po spuštění Docker Desktopu agent opakovaně volal <code>docker info</code> a pokaždé usoudil, že „Docker ještě nabíhá“.
+  Mezitím psal další kód a kontrolu opakoval. Chyba se mezitím změnila z „nelze najít <code>pipe/docker_engine</code>“
+  na „nelze najít <code>pipe/dockerDesktopLinuxEngine</code>“. To agent bral jako známku, že se Docker rozbíhá, a ne jako
+  signál, že se engine nikdy nespustí.</li>
+  <li>Při dalším pokusu přibyla chyba „Docker Desktop is unable to start“. Agent stejně zkusil Docker Desktop spustit
+  znovu a počkat.</li>
+</ol>
+<p><b>První signál, že nejde o čekání.</b> Seznam procesů ukázal běžící <code>com.docker.backend</code> a okna Docker Desktopu,
+ale žádný běžící engine. Pro Docker Desktop na Windows Home to znamená, že chybí backend, ve kterém Linuxové
+kontejnery běží.</p>
+<p><b>Čím jsme to rozsekli.</b> Místo dalšího čekání agent zkontroloval předpoklad: <code>wsl -l -v</code>. Výsledek byl
+„Subsystém Windows pro Linux není nainstalován“. Docker Desktop na Windows Home bez WSL 2 nemůže běžet, takže čekání nemělo
+smysl. Řešením byl můj ruční krok, protože vyžaduje práva správce a restart: <code>wsl --install</code>. Agent mezitím pokračoval
+v práci, kterou šlo udělat bez databáze: doménová logika, jednotkové testy a webové rozhraní. Po instalaci WSL
+naběhl Docker napoprvé a integrační testy prošly.</p>
+<p><b>Co si z toho beru.</b></p>
+<ul>
+  <li>Když služba „nabíhá“ déle než minutu a chybová hláška se mění, je to signál zkontrolovat prerekvizity, ne čekat dál.</li>
+  <li>Agent měl dobrou strategii v tom, že nezastavil práci, ale opakované „ještě chvíli počkám“ bez nové informace je zacyklení.
+  Pomohlo položit otázku „co musí platit, aby to vůbec mohlo běžet?“.</li>
+  <li>Podobná, menší situace: instalace testovacího frameworku Vitest selhala na konfliktu verzí <code>@types/node</code>
+  (šablona Next.js měla verzi 20, Vitest vyžaduje 22+). Agent nepoužil <code>--force</code>, ale typy zvedl na verzi 24,
+  která odpovídá nainstalovanému Node.js.</li>
+</ul>
+
+<!-- ============ 10. PŘIZNÁNÍ PRÁCE S AI ============ -->
+<h2 style="margin-top:14pt">10. Přiznání práce s AI</h2>
+<table>
+  <tr><th style="width:26%">Nástroj</th><th>Na co byl použit</th></tr>
+  <tr><td>Claude Code (model Claude Opus 5.5) v aplikaci Claude pro Windows</td><td>Návrh datového modelu a rozhodnutí k otevřeným bodům zadání, vygenerování kódu všech tří vrstev, migrací, skriptu s testovacími daty, jednotkových i integračních testů, konfigurace Dockeru, README a této dokumentace včetně ER diagramu. Agent také spouštěl příkazy (instalace balíčků, testy, build, Docker) a průběžně commitoval do repozitáře.</td></tr>
+</table>
+<h3>Jak byl vygenerovaný výsledek ověřen</h3>
+<ul>
+  <li><b>Automaticky:</b> 41 testů (28 jednotkových, 13 integračních proti skutečnému PostgreSQL), kontrola typů
+  (<code>tsc --noEmit</code>), ESLint včetně pravidla vrstev a produkční build (<code>next build</code>).</li>
+  <li><b>Pravidlo vrstev</b> bylo ověřené záměrným porušením (import repozitáře ze stránky), které lint správně odmítl.</li>
+  <li><b>Spuštění podle README:</b> <code>docker compose up --build</code> nad prázdnou databází (migrace a testovací data
+  proběhly automaticky) a znovu nad existující databází (nová migrace 0001 se provedla, data zůstala).</li>
+  <li><b>Ručně v prohlížeči:</b> objednávka na víc kusů, než je volných, byla odmítnuta s hláškou a vyplněný formulář zůstal;
+  objednávka na přesný počet prošla, po zaplacení a expedici se zásoba odepsala a v knize pohybů se objevil výdej
+  s odkazem na objednávku. Kontrolováno i zobrazení na mobilu.</li>
+  <li><b>Kontrola autorem:</b> <span class="fill">DOPLNIT – co jsem v kódu prošel a čemu rozumím (např. rezervace
+  v <code>orderService.createOrder</code>, zamykání v <code>stockRepository.lockStockForProducts</code>,
+  pravidlo vrstev v <code>eslint.config.mjs</code>).</span></li>
+</ul>
+<p class="note">Do repozitáře ani agentovi nebyla poslána žádná reálná osobní data, firemní kód ani přihlašovací údaje.
+Všechna data jsou syntetická, hesla jsou jen v souboru <code>.env</code>, který je v <code>.gitignore</code>.</p>
+
+</body>
+</html>

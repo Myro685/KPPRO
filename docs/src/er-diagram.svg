@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1080" height="810" fill="#ffffff"/>
+<g>
+  <rect x="20" y="20" width="210" height="87" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="20" y="20" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="20" y="42" width="210" height="6" fill="#92400e"/>
+  <text x="30" y="39" font-size="13" font-weight="700" fill="#fff">categories</text>
+  <text x="30" y="62" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="30" y="79" font-size="11.5" fill="#1c1917">name (UQ)</text>
+  <text x="30" y="96" font-size="11.5" fill="#1c1917">created_at</text>
+</g>
+<g>
+  <rect x="290" y="20" width="210" height="70" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <rect x="290" y="20" width="210" height="28" rx="6" fill="#c2410c"/>
+  <rect x="290" y="42" width="210" height="6" fill="#c2410c"/>
+  <text x="300" y="39" font-size="13" font-weight="700" fill="#fff">product_categories</text>
+  <text x="492" y="39" font-size="11" font-weight="700" fill="#fed7aa" text-anchor="end">M:N</text>
+  <text x="300" y="62" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK,FK</tspan> product_id</text>
+  <text x="300" y="79" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK,FK</tspan> category_id</text>
+</g>
+<g>
+  <rect x="560" y="20" width="210" height="189" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="560" y="20" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="560" y="42" width="210" height="6" fill="#92400e"/>
+  <text x="570" y="39" font-size="13" font-weight="700" fill="#fff">products</text>
+  <text x="570" y="62" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="570" y="79" font-size="11.5" fill="#1c1917">code (UQ)</text>
+  <text x="570" y="96" font-size="11.5" fill="#1c1917">name</text>
+  <text x="570" y="113" font-size="11.5" fill="#1c1917">description</text>
+  <text x="570" y="130" font-size="11.5" fill="#1c1917">purchase_price</text>
+  <text x="570" y="147" font-size="11.5" fill="#1c1917">sale_price</text>
+  <text x="570" y="164" font-size="11.5" fill="#1c1917">min_stock</text>
+  <text x="570" y="181" font-size="11.5" fill="#1c1917">active</text>
+  <text x="570" y="198" font-size="11.5" fill="#1c1917">created_at</text>
+</g>
+<g>
+  <rect x="830" y="20" width="210" height="121" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="830" y="20" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="830" y="42" width="210" height="6" fill="#92400e"/>
+  <text x="840" y="39" font-size="13" font-weight="700" fill="#fff">warehouses</text>
+  <text x="840" y="62" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="840" y="79" font-size="11.5" fill="#1c1917">code (UQ)</text>
+  <text x="840" y="96" font-size="11.5" fill="#1c1917">name</text>
+  <text x="840" y="113" font-size="11.5" fill="#1c1917">address</text>
+  <text x="840" y="130" font-size="11.5" fill="#1c1917">priority</text>
+</g>
+<g>
+  <rect x="20" y="300" width="210" height="189" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="20" y="300" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="20" y="322" width="210" height="6" fill="#92400e"/>
+  <text x="30" y="319" font-size="13" font-weight="700" fill="#fff">customers</text>
+  <text x="30" y="342" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="30" y="359" font-size="11.5" fill="#1c1917">first_name</text>
+  <text x="30" y="376" font-size="11.5" fill="#1c1917">last_name</text>
+  <text x="30" y="393" font-size="11.5" fill="#1c1917">email (UQ)</text>
+  <text x="30" y="410" font-size="11.5" fill="#1c1917">phone</text>
+  <text x="30" y="427" font-size="11.5" fill="#1c1917">street</text>
+  <text x="30" y="444" font-size="11.5" fill="#1c1917">city</text>
+  <text x="30" y="461" font-size="11.5" fill="#1c1917">zip</text>
+  <text x="30" y="478" font-size="11.5" fill="#1c1917">created_at</text>
+</g>
+<g>
+  <rect x="290" y="300" width="210" height="172" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="290" y="300" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="290" y="322" width="210" height="6" fill="#92400e"/>
+  <text x="300" y="319" font-size="13" font-weight="700" fill="#fff">orders</text>
+  <text x="300" y="342" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="300" y="359" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> customer_id</text>
+  <text x="300" y="376" font-size="11.5" fill="#1c1917">status</text>
+  <text x="300" y="393" font-size="11.5" fill="#1c1917">note</text>
+  <text x="300" y="410" font-size="11.5" fill="#1c1917">created_at</text>
+  <text x="300" y="427" font-size="11.5" fill="#1c1917">paid_at</text>
+  <text x="300" y="444" font-size="11.5" fill="#1c1917">shipped_at</text>
+  <text x="300" y="461" font-size="11.5" fill="#1c1917">cancelled_at</text>
+</g>
+<g>
+  <rect x="560" y="300" width="210" height="121" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <rect x="560" y="300" width="210" height="28" rx="6" fill="#c2410c"/>
+  <rect x="560" y="322" width="210" height="6" fill="#c2410c"/>
+  <text x="570" y="319" font-size="13" font-weight="700" fill="#fff">order_items</text>
+  <text x="762" y="319" font-size="11" font-weight="700" fill="#fed7aa" text-anchor="end">M:N</text>
+  <text x="570" y="342" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="570" y="359" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> order_id</text>
+  <text x="570" y="376" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> product_id</text>
+  <text x="570" y="393" font-size="11.5" fill="#1c1917">quantity</text>
+  <text x="570" y="410" font-size="11.5" fill="#1c1917">unit_price</text>
+</g>
+<g>
+  <rect x="830" y="300" width="210" height="104" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="830" y="300" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="830" y="322" width="210" height="6" fill="#92400e"/>
+  <text x="840" y="319" font-size="13" font-weight="700" fill="#fff">stock_levels</text>
+  <text x="840" y="342" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK,FK</tspan> product_id</text>
+  <text x="840" y="359" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK,FK</tspan> warehouse_id</text>
+  <text x="840" y="376" font-size="11.5" fill="#1c1917">quantity</text>
+  <text x="840" y="393" font-size="11.5" fill="#1c1917">reserved</text>
+</g>
+<g>
+  <rect x="560" y="560" width="210" height="104" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="560" y="560" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="560" y="582" width="210" height="6" fill="#92400e"/>
+  <text x="570" y="579" font-size="13" font-weight="700" fill="#fff">order_item_allocations</text>
+  <text x="570" y="602" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="570" y="619" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> order_item_id</text>
+  <text x="570" y="636" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> warehouse_id</text>
+  <text x="570" y="653" font-size="11.5" fill="#1c1917">quantity</text>
+</g>
+<g>
+  <rect x="830" y="560" width="210" height="206" rx="6" fill="#ffffff" stroke="#78716c" stroke-width="1.2"/>
+  <rect x="830" y="560" width="210" height="28" rx="6" fill="#92400e"/>
+  <rect x="830" y="582" width="210" height="6" fill="#92400e"/>
+  <text x="840" y="579" font-size="13" font-weight="700" fill="#fff">stock_movements</text>
+  <text x="840" y="602" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">PK</tspan> id</text>
+  <text x="840" y="619" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> product_id</text>
+  <text x="840" y="636" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> warehouse_id</text>
+  <text x="840" y="653" font-size="11.5" fill="#1c1917"><tspan font-weight="700" fill="#92400e">FK</tspan> order_id</text>
+  <text x="840" y="670" font-size="11.5" fill="#1c1917">type</text>
+  <text x="840" y="687" font-size="11.5" fill="#1c1917">quantity_change</text>
+  <text x="840" y="704" font-size="11.5" fill="#1c1917">balance_after</text>
+  <text x="840" y="721" font-size="11.5" fill="#1c1917">transfer_id</text>
+  <text x="840" y="738" font-size="11.5" fill="#1c1917">note</text>
+  <text x="840" y="755" font-size="11.5" fill="#1c1917">created_at</text>
+</g>
+<path d="M230,60 L290,60" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="234" y="54" font-size="13" font-weight="700" fill="#44403c">1</text><text x="276" y="54" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="290" cy="60" r="3.5" fill="#57534e"/>
+<path d="M560,60 L500,60" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="546" y="54" font-size="13" font-weight="700" fill="#44403c">1</text><text x="504" y="54" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="500" cy="60" r="3.5" fill="#57534e"/>
+<path d="M230,345 L290,345" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="234" y="339" font-size="13" font-weight="700" fill="#44403c">1</text><text x="276" y="339" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="290" cy="345" r="3.5" fill="#57534e"/>
+<path d="M500,345 L560,345" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="504" y="339" font-size="13" font-weight="700" fill="#44403c">1</text><text x="546" y="339" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="560" cy="345" r="3.5" fill="#57534e"/>
+<path d="M665,209 L665,300" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="671" y="225" font-size="13" font-weight="700" fill="#44403c">1</text><text x="671" y="294" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="665" cy="300" r="3.5" fill="#57534e"/>
+<path d="M770,200 L880,200 L880,300" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="774" y="194" font-size="13" font-weight="700" fill="#44403c">1</text><text x="886" y="294" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="880" cy="300" r="3.5" fill="#57534e"/>
+<path d="M980,141 L980,300" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="986" y="157" font-size="13" font-weight="700" fill="#44403c">1</text><text x="986" y="294" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="980" cy="300" r="3.5" fill="#57534e"/>
+<path d="M665,421 L665,560" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="671" y="437" font-size="13" font-weight="700" fill="#44403c">1</text><text x="671" y="554" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="665" cy="560" r="3.5" fill="#57534e"/>
+<path d="M1040,80 L1065,80 L1065,535 L740,535 L740,560" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="1044" y="74" font-size="13" font-weight="700" fill="#44403c">1</text><text x="746" y="554" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="740" cy="560" r="3.5" fill="#57534e"/>
+<path d="M395,472 L395,790 L900,790 L900,766" fill="none" stroke="#57534e" stroke-width="1.6"/>
+<text x="401" y="488" font-size="13" font-weight="700" fill="#44403c">1</text><text x="906" y="782" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="900" cy="766" r="3.5" fill="#57534e"/>
+<path d="M935,404 L935,560" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="941" y="420" font-size="13" font-weight="700" fill="#44403c">1</text><text x="941" y="554" font-size="13" font-weight="700" fill="#44403c">N</text>
+<circle cx="935" cy="560" r="3.5" fill="#57534e"/>
+<g font-size="11.5" fill="#44403c">
+  <rect x="20" y="600" width="12" height="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="40" y="610">vazební entita M:N</text>
+  <text x="20" y="632"><tspan font-weight="700">1 — N</tspan>  vztah jedna ku mnoha (tečka na straně N)</text>
+  <line x1="20" y1="650" x2="60" y2="650" stroke="#57534e" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="68" y="654">pohyb patří ke stavu zásoby (FK product_id + warehouse_id)</text>
+  <text x="20" y="676">PK primární klíč · FK cizí klíč · UQ unikátní</text>
+</g>
+</svg>
