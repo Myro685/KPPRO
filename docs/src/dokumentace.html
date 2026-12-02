@@ -81,7 +81,9 @@ každého produktu v každém skladu a objednávky zákazníků s položkami. Hl
   <li><b>Dohledatelnost.</b> Každý příjem, výdej k objednávce, přesun mezi sklady i inventura je záznam v knize pohybů
   se stavem po pohybu. U výdeje je vidět sklad i objednávka, takže jde odpovědět na otázku „kde je ta káča, co jsem ji měl minulý týden“.</li>
   <li><b>Přesuny mezi sklady a inventura</b> – sezónní zboží se z garáže převáží do Hradce, nesoulad s realitou se srovná inventurou.</li>
-  <li><b>Co doobjednat</b> – na úvodní stránce barevně produkty, jejichž volná zásoba klesla pod minimum.</li>
+  <li><b>Přehled „co dál“</b> – úvodní stránka nahoře ukazuje jednu objednávku, kterou je potřeba zabalit jako další
+  (s upozorněním, když čeká déle než dva dny), pod ní frontu k expedici, produkty pod minimem k doobjednání
+  a obrat měsíce se srovnáním s minulým měsícem. Stav je vždy vyjádřený ikonou nebo textem, ne jen barvou.</li>
   <li><b>Obrat po kategoriích za měsíc</b> – „co mě živí“.</li>
 </ul>
 <p><b>Jak je postavená.</b> Aplikace je jeden webový server (Next.js, TypeScript), který vykresluje stránky na serveru
@@ -239,7 +241,7 @@ aniž by o databázi cokoli věděla. Schéma je v <code>lib/db/schema.ts</code>
   <tr><th style="width:28%">Technologie</th><th>Proč byla zvolena</th></tr>
   <tr><td>TypeScript 5</td><td>Typy hlídají práci s daty z databáze i formulářů už při překladu, v jednom jazyce pro celou aplikaci.</td></tr>
   <tr><td>Next.js 16 (App Router), React 19</td><td>Server vykreslí stránky i zpracuje formuláře, takže odpadá samostatné API a stav na klientovi.</td></tr>
-  <tr><td>Tailwind CSS 4</td><td>Rychlé a konzistentní responzivní rozhraní bez vlastních CSS souborů, použitelné i v mobilu ve skladu.</td></tr>
+  <tr><td>Tailwind CSS 4</td><td>Rychlé a konzistentní responzivní rozhraní použitelné i v mobilu ve skladu; barvy a písmo jsou na jednom místě v <code>app/globals.css</code>.</td></tr>
   <tr><td>PostgreSQL 17</td><td>Spolehlivé transakce, zamykání řádků, kontroly CHECK a české řazení, které pravidla skladu potřebují.</td></tr>
   <tr><td>Drizzle ORM + drizzle-kit</td><td>Typově bezpečné dotazy blízké SQL a migrace jako čitelné SQL soubory.</td></tr>
   <tr><td>node-postgres (pg)</td><td>Standardní ovladač PostgreSQL pro Node.js s poolem připojení.</td></tr>
@@ -284,13 +286,13 @@ cd KPPRO</pre></li>
 a Garáž Třebechovice, 7 kategorií, 18 produktů (mezi nimi tři barvy káči jako samostatné produkty), 8 smyšlených
 zákazníků s adresami @example.com a 8 objednávek ve všech stavech – expedované, zaplacená objednávka rozdělená mezi
 dva sklady, rozpracované a zrušená. Dále jeden přesun z garáže do Hradce a jedna inventura s mankem. Několik produktů
-je záměrně pod minimem, aby byl vidět přehled „Co doobjednat“.</p>
+je záměrně pod minimem, aby byl na přehledu vidět seznam „Doobjednat“.</p>
 
 <!-- ============ 8. TESTY ============ -->
 <div class="page"></div>
 <h2>8. Testy</h2>
-<p>Testy používají framework <b>Vitest</b>. Celkem 41 testů, všechny procházejí.</p>
-<h3>Jednotkové testy – <code>tests/unit/</code> (28 testů, bez databáze)</h3>
+<p>Testy používají framework <b>Vitest</b>. Celkem 44 testů, všechny procházejí.</p>
+<h3>Jednotkové testy – <code>tests/unit/</code> (31 testů, bez databáze)</h3>
 <ul>
   <li><code>allocation.test.ts</code> – výpočet volné zásoby, rozdělení položky mezi sklady (přednost jednomu skladu,
   rozdělení při nedostatku, ignorování rezervovaného zboží, odmítnutí při nedostatku), plán uvolnění rezervace.</li>
@@ -298,6 +300,8 @@ je záměrně pod minimem, aby byl vidět přehled „Co doobjednat“.</p>
   sloučení opakovaných produktů, kontrola množství, součet objednávky.</li>
   <li><code>stock.test.ts</code> – inventurní rozdíl (manko, přebytek, zákaz napočítat méně, než je rezervováno),
   pravidla přesunu, barevné hodnocení stavu zásob.</li>
+  <li><code>period.test.ts</code> – měsíc podle pražského času (ne UTC), posun měsíců přes přelom roku a procentní
+  změna proti předchozímu měsíci.</li>
 </ul>
 <h3>Integrační testy – <code>tests/integration/</code> (13 testů, skutečný PostgreSQL)</h3>
 <p>Test si přes <b>Testcontainers</b> spustí kontejner <code>postgres:17-alpine</code>, provede na něm produkční
@@ -363,10 +367,11 @@ naběhl Docker napoprvé a integrační testy prošly.</p>
 <table>
   <tr><th style="width:26%">Nástroj</th><th>Na co byl použit</th></tr>
   <tr><td>Claude Code (model Claude Opus 5.5) v aplikaci Claude pro Windows</td><td>Návrh datového modelu a rozhodnutí k otevřeným bodům zadání, vygenerování kódu všech tří vrstev, migrací, skriptu s testovacími daty, jednotkových i integračních testů, konfigurace Dockeru, README a této dokumentace včetně ER diagramu. Agent také spouštěl příkazy (instalace balíčků, testy, build, Docker) a průběžně commitoval do repozitáře.</td></tr>
+  <tr><td>Skill Impeccable pro Claude Code</td><td>Návrh vizuálního stylu rozhraní (orientační značení podle letištních cedulí), automatická kontrola typických chyb „AI designu“ a kontrola první obrazovky na počítači i na mobilu. Pravidla designu jsou zapsaná v <code>PRODUCT.md</code> a <code>DESIGN.md</code>.</td></tr>
 </table>
 <h3>Jak byl vygenerovaný výsledek ověřen</h3>
 <ul>
-  <li><b>Automaticky:</b> 41 testů (28 jednotkových, 13 integračních proti skutečnému PostgreSQL), kontrola typů
+  <li><b>Automaticky:</b> 44 testů (31 jednotkových, 13 integračních proti skutečnému PostgreSQL), kontrola typů
   (<code>tsc --noEmit</code>), ESLint včetně pravidla vrstev a produkční build (<code>next build</code>).</li>
   <li><b>Pravidlo vrstev</b> bylo ověřené záměrným porušením (import repozitáře ze stránky), které lint správně odmítl.</li>
   <li><b>Spuštění podle README:</b> <code>docker compose up --build</code> nad prázdnou databází (migrace a testovací data
