@@ -5,7 +5,9 @@
  * Data jdou přes služby aplikační vrstvy, takže dodržují všechna obchodní pravidla
  * a každý stav zásob má svůj záznam v knize pohybů. Všechna jména a adresy jsou smyšlené.
  */
-import { closeDb } from "@/lib/db/client";
+import { eq } from "drizzle-orm";
+import { closeDb, getDb } from "@/lib/db/client";
+import { orders as ordersTable, stockMovements } from "@/lib/db/schema";
 import * as catalog from "@/lib/services/catalogService";
 import * as customers from "@/lib/services/customerService";
 import * as orders from "@/lib/services/orderService";
@@ -103,6 +105,29 @@ async function main() {
       lines: lines.map(([code, quantity]) => ({ productId: productId[code], quantity })),
     });
 
+  // Historie za posledních 5 měsíců, aby přehled a report měly s čím srovnávat (trend obratu).
+  // Objednávky projdou normálně přes služby, jen se jim pak posune datum do minulosti.
+  const history: [number, number, [string, number][][]][] = [
+    [5, 0, [[["KAC-CER", 2], ["HLA-JEZ", 2]], [["KOS-30", 1]]]],
+    [4, 1, [[["NAV-ZVI", 2], ["MEC-DRE", 1]], [["HLA-JEZ", 3]]]],
+    [3, 2, [[["KAC-CER", 3], ["VLK-01", 1]], [["KOS-30", 1], ["HLA-JEZ", 2]]]],
+    [2, 3, [[["KAC-CER", 2], ["MEC-DRE", 2], ["NAV-ZVI", 1]], [["KOS-60", 1]]]],
+    [1, 4, [[["OZD-HVE", 4], ["BET-SAD", 1]], [["KOS-30", 2], ["KAC-CER", 2]], [["HLA-JEZ", 4]]]],
+  ];
+  const now = new Date();
+  await getDb()
+    .update(stockMovements)
+    .set({ createdAt: new Date(now.getFullYear(), now.getMonth() - 6, 1, 9) })
+    .where(eq(stockMovements.note, "Počáteční stav při zavedení systému"));
+  for (const [monthsAgo, firstCustomer, orderLines] of history) {
+    for (const [i, lines] of orderLines.entries()) {
+      const id = await order((firstCustomer + i) % customerIds.length, lines);
+      await orders.markPaid(id);
+      await orders.shipOrder(id);
+      await backdate(id, new Date(now.getFullYear(), now.getMonth() - monthsAgo, 8 + i * 6, 10));
+    }
+  }
+
   // Expedované objednávky – tvoří obrat a výdeje v knize pohybů.
   const o1 = await order(0, [["KAC-CER", 2], ["HLA-JEZ", 3]]);
   await orders.markPaid(o1);
@@ -150,6 +175,14 @@ async function main() {
   });
 
   console.log("Testovací data vložena.");
+}
+
+/** Jen pro syntetická data: posune objednávku i její pohyby do minulosti. */
+async function backdate(orderId: number, shippedAt: Date) {
+  const db = getDb();
+  const createdAt = new Date(shippedAt.getTime() - 2 * 24 * 3600 * 1000);
+  await db.update(ordersTable).set({ createdAt, shippedAt }).where(eq(ordersTable.id, orderId));
+  await db.update(stockMovements).set({ createdAt: shippedAt }).where(eq(stockMovements.orderId, orderId));
 }
 
 main()

@@ -150,13 +150,18 @@ export async function changeAllocation(
 
 export interface OrderListFilter {
   status?: OrderStatus;
+  /** Více stavů najednou (např. vše, co čeká na expedici). */
+  statuses?: OrderStatus[];
   customerId?: number;
+  /** Nejstarší nahoře – fronta k vyřízení. */
+  oldestFirst?: boolean;
   limit?: number;
 }
 
 export async function listOrders(exec: Executor, filter: OrderListFilter = {}) {
   const conditions: SQL[] = [];
   if (filter.status) conditions.push(eq(orders.status, filter.status));
+  if (filter.statuses?.length) conditions.push(inArray(orders.status, filter.statuses));
   if (filter.customerId) conditions.push(eq(orders.customerId, filter.customerId));
 
   return exec
@@ -175,6 +180,6 @@ export async function listOrders(exec: Executor, filter: OrderListFilter = {}) {
     .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
     .where(conditions.length ? and(...conditions) : undefined)
     .groupBy(orders.id, customers.id)
-    .orderBy(desc(orders.createdAt), desc(orders.id))
+    .orderBy(...(filter.oldestFirst ? [asc(orders.createdAt), asc(orders.id)] : [desc(orders.createdAt), desc(orders.id)]))
     .limit(filter.limit ?? 500);
 }

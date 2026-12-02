@@ -1,4 +1,5 @@
 import { BusinessRuleError } from "@/lib/domain/errors";
+import { lastMonths, monthKey } from "@/lib/domain/period";
 import { db } from "@/lib/repositories/executor";
 import * as orderRepo from "@/lib/repositories/orderRepository";
 import * as reportRepo from "@/lib/repositories/reportRepository";
@@ -16,25 +17,58 @@ export function monthRange(year: number, month: number): { from: Date; to: Date 
 export async function getMonthlyTurnover(year: number, month: number) {
   const { from, to } = monthRange(year, month);
   const exec = db();
-  const [byCategory, total] = await Promise.all([
+  const prev = monthRange(month === 1 ? year - 1 : year, month === 1 ? 12 : month - 1);
+  const [byCategory, total, prevByCategory, prevTotal] = await Promise.all([
     reportRepo.turnoverByCategory(exec, from, to),
     reportRepo.totalTurnover(exec, from, to),
+    reportRepo.turnoverByCategory(exec, prev.from, prev.to),
+    reportRepo.totalTurnover(exec, prev.from, prev.to),
   ]);
-  return { byCategory, total };
+  const prevRevenue = new Map(prevByCategory.map((r) => [r.categoryId, r.revenue]));
+  return {
+    byCategory: byCategory.map((r) => ({ ...r, prevRevenue: prevRevenue.get(r.categoryId) ?? 0 })),
+    total,
+    prevTotal,
+  };
 }
 
-/** Data pro úvodní stránku. */
+const TREND_MONTHS = 6;
+
+/** Obrat po měsících za posledních `months` měsíců včetně aktuálního (chybějící měsíce = 0). */
+export async function getTurnoverTrend(months = TREND_MONTHS, now = new Date()) {
+  const keys = lastMonths(monthKey(now), months);
+  // Rezerva jednoho měsíce navíc – přesné hranice řeší klíč měsíce v pražském čase.
+  const from = new Date(now.getFullYear(), now.getMonth() - months, 1);
+  const rows = await reportRepo.turnoverByMonth(db(), from);
+  const byMonth = new Map(rows.map((r) => [r.month, r]));
+  return keys.map((month) => ({
+    month,
+    revenue: byMonth.get(month)?.revenue ?? 0,
+    orderCount: byMonth.get(month)?.orderCount ?? 0,
+  }));
+}
+
+/** Data pro úvodní stránku: KPI se srovnáním, trend obratu, fronta k expedici, co doobjednat. */
 export async function getDashboard() {
   const exec = db();
-  const [reorder, statusCounts, recentOrders] = await Promise.all([
+  const generatedAt = new Date();
+  const [reorder, statusCounts, waiting, trend] = await Promise.all([
     getProductsToReorder(),
     reportRepo.orderCountsByStatus(exec),
-    orderRepo.listOrders(exec, { limit: 8 }),
+    orderRepo.listOrders(exec, { statuses: ["NEW", "PAID"], oldestFirst: true, limit: 8 }),
+    getTurnoverTrend(TREND_MONTHS, generatedAt),
   ]);
   const counts = Object.fromEntries(statusCounts.map((s) => [s.status, s.count]));
+  const thisMonth = trend[trend.length - 1];
+  const lastMonth = trend[trend.length - 2];
   return {
+    generatedAt,
     reorder,
-    recentOrders,
+    outOfStock: reorder.filter((p) => p.health === "OUT").length,
+    waiting,
+    trend,
+    thisMonth,
+    lastMonth,
     counts: {
       NEW: counts.NEW ?? 0,
       PAID: counts.PAID ?? 0,

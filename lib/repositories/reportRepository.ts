@@ -38,6 +38,25 @@ export async function totalTurnover(exec: Executor, from: Date, to: Date) {
   return row;
 }
 
+/**
+ * Obrat expedovaných objednávek po měsících od zadaného data. Měsíc se určuje
+ * v pražském čase, aby objednávka expedovaná 31. v 23:30 nepřeskočila do dalšího měsíce.
+ */
+export async function turnoverByMonth(exec: Executor, from: Date) {
+  const month = sql<string>`to_char(${orders.shippedAt} at time zone 'Europe/Prague', 'YYYY-MM')`;
+  return exec
+    .select({
+      month,
+      orderCount: sql<number>`count(distinct ${orders.id})::int`,
+      revenue: sql<number>`coalesce(sum(${orderItems.quantity} * ${orderItems.unitPrice}), 0)::float8`,
+    })
+    .from(orders)
+    .innerJoin(orderItems, eq(orderItems.orderId, orders.id))
+    .where(and(eq(orders.status, "SHIPPED"), gte(orders.shippedAt, from)))
+    .groupBy(month)
+    .orderBy(month);
+}
+
 export async function orderCountsByStatus(exec: Executor) {
   return exec
     .select({ status: orders.status, count: sql<number>`count(*)::int` })

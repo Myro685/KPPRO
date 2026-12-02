@@ -29,3 +29,29 @@ export function stringParam(value: string | string[] | undefined): string | unde
   const v = Array.isArray(value) ? value[0] : value;
   return v?.trim() || undefined;
 }
+
+const czkWhole = new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 });
+const czkCompact = new Intl.NumberFormat("cs-CZ", { notation: "compact", maximumFractionDigits: 1 });
+const monthLong = new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric", timeZone: "UTC" });
+const monthShort = new Intl.DateTimeFormat("cs-CZ", { month: "short", timeZone: "UTC" });
+
+/** Celé koruny pro KPI – haléře na přehledu jen ruší. */
+export const formatMoneyWhole = (value: number) => czkWhole.format(Math.round(value));
+/** Krátký zápis do grafu: 12,4 tis. */
+export const formatMoneyCompact = (value: number) => `${czkCompact.format(value)} Kč`;
+
+const monthDate = (key: string) => new Date(`${key}-15T00:00:00Z`);
+/** "2026-12" → "prosinec 2026" */
+export const formatMonth = (key: string) => monthLong.format(monthDate(key));
+/** "2026-12" → "pro" */
+export const formatMonthShort = (key: string) => monthShort.format(monthDate(key)).replace(".", "");
+
+/** Změna v procentech se šipkou: "▲ 12 %" / "▼ 5 %". */
+export function formatPercentChange(pct: number) {
+  return `${pct >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(pct))} %`;
+}
+
+/** České tvary podle počtu: plural(5, "produkt", "produkty", "produktů") → "5 produktů". */
+export function plural(n: number, one: string, few: string, many: string) {
+  return `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+}
