@@ -18,10 +18,13 @@ export function ActionForm({
   action,
   children,
   className,
+  confirmMessage,
 }: {
   action: Action;
   children: ReactNode;
   className?: string;
+  /** Když je vyplněné, před odesláním se uživatele zeptá (např. u zrušení objednávky). */
+  confirmMessage?: string;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   return (
@@ -32,6 +35,7 @@ export function ActionForm({
         // hodnoty zachované a uživatel jen opraví chybné pole.
         onSubmit={(e) => {
           e.preventDefault();
+          if (confirmMessage && !window.confirm(confirmMessage)) return;
           const data = new FormData(e.currentTarget);
           startTransition(() => formAction(data));
         }}
